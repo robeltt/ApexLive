@@ -1,0 +1,12 @@
+.env
+!.env.example
+**/mosquitto/config/passwd
+**/vendor/
+**/backups/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
