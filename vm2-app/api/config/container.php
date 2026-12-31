@@ -2,24 +2,51 @@
 
 declare(strict_types=1);
 
+use App\Controller\AuthController;
 use App\Controller\HealthController;
 use App\Controller\RiderController;
 use App\Controller\TeamController;
 use App\Core\Container;
+use App\Core\Session;
 use App\Db\DatabaseAdapterFactory;
+use App\Gateway\LoginAttemptGateway;
+use App\Gateway\RememberTokenGateway;
 use App\Gateway\RiderGateway;
 use App\Gateway\TeamGateway;
+use App\Gateway\UserGateway;
+use App\Service\AuthService;
+use App\Service\CaptchaVerifier;
+use App\Service\TurnstileVerifier;
 
 $container = new Container();
 
 $container->set('db.read', fn () => DatabaseAdapterFactory::create(DatabaseAdapterFactory::READ));
 $container->set('db.write', fn () => DatabaseAdapterFactory::create(DatabaseAdapterFactory::WRITE));
 
+$container->set(Session::class, fn () => new Session(filter_var(getenv('COOKIE_SECURE'), FILTER_VALIDATE_BOOLEAN)));
+
+$container->set(CaptchaVerifier::class, fn () => new TurnstileVerifier(
+    (string) getenv('TURNSTILE_SITE_KEY'),
+    (string) getenv('TURNSTILE_SECRET_KEY')
+));
+
 $container->set(TeamGateway::class, fn (Container $c) => new TeamGateway($c->get('db.read')));
 $container->set(RiderGateway::class, fn (Container $c) => new RiderGateway($c->get('db.read')));
+$container->set(UserGateway::class, fn (Container $c) => new UserGateway($c->get('db.write')));
+$container->set(RememberTokenGateway::class, fn (Container $c) => new RememberTokenGateway($c->get('db.write')));
+$container->set(LoginAttemptGateway::class, fn (Container $c) => new LoginAttemptGateway($c->get('db.write')));
+
+$container->set(AuthService::class, fn (Container $c) => new AuthService(
+    $c->get(UserGateway::class),
+    $c->get(RememberTokenGateway::class),
+    $c->get(LoginAttemptGateway::class),
+    $c->get(Session::class),
+    $c->get(CaptchaVerifier::class)
+));
 
 $container->set(HealthController::class, fn (Container $c) => new HealthController($c));
 $container->set(TeamController::class, fn (Container $c) => new TeamController($c->get(TeamGateway::class)));
 $container->set(RiderController::class, fn (Container $c) => new RiderController($c->get(RiderGateway::class)));
+$container->set(AuthController::class, fn (Container $c) => new AuthController($c->get(AuthService::class)));
 
 return $container;

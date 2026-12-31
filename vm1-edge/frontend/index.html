@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ApexLive: follow motorcycle races live, lap by lap, and predict the podium.">
+    <title>ApexLive · Live motorcycle racing</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/home.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-inner">
+                    <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Live timing · Predictions · Championship</p>
+                    <h1 id="hero-title">Every lap. <span>Live.</span></h1>
+                    <p class="lead">Follow every rider on the track in real time, watch the gaps change lap by lap, and predict the podium before the lights go out.</p>
+                    <p class="welcome" id="welcome" hidden></p>
+                    <div class="hero-actions" data-guest>
+                        <a class="btn" href="/register">Create a free account</a>
+                        <a class="btn btn-outline" href="/login">Log in</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="features-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="features-title">What you can do</h2>
+                </div>
+                <ul class="features">
+                    <li class="feature">
+                        <span class="feature-icon" aria-hidden="true">⏱</span>
+                        <h3>Live timing</h3>
+                        <p>Positions, gaps and lap times update the moment a rider crosses the line.</p>
+                    </li>
+                    <li class="feature">
+                        <span class="feature-icon" aria-hidden="true">🏆</span>
+                        <h3>Predict the podium</h3>
+                        <p>Pick the top three before each race and climb the predictor leaderboard.</p>
+                    </li>
+                    <li class="feature">
+                        <span class="feature-icon" aria-hidden="true">★</span>
+                        <h3>Follow your riders</h3>
+                        <p>Save your favourite riders and see their personal bests and race reports.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="teams-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="teams-title">Teams on the grid</h2>
+                    <p>Six teams, twelve riders, one championship.</p>
+                </div>
+                <div class="team-grid" id="team-grid" aria-live="polite">
+                    <p class="status-message">Loading teams…</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ApexLive · A Web Programming course project · All teams and riders are fictional.</p>
+        </div>
+    </footer>
+</body>
+</html>

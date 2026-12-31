@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Log in to ApexLive.">
+    <title>ApexLive · Log in</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/validation.js" defer></script>
+    <script src="/js/login.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="auth-page">
+        <section class="auth-card" aria-labelledby="login-title">
+            <h1 id="login-title">Welcome back</h1>
+            <p>Log in to make your predictions and follow your riders.</p>
+
+            <form id="login-form" class="form" novalidate>
+                <p class="form-message" role="alert" hidden></p>
+
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" autocomplete="username" required maxlength="30" aria-describedby="username-error">
+                    <span class="field-error" id="username-error"></span>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required maxlength="72" aria-describedby="password-error">
+                    <span class="field-error" id="password-error"></span>
+                </div>
+
+                <div class="field captcha-box" id="captcha-box" hidden>
+                    <span class="field-hint">Too many failed attempts. Please complete the security check.</span>
+                    <div id="captcha-widget"></div>
+                    <span class="field-error" id="captcha-error"></span>
+                </div>
+
+                <label class="checkbox">
+                    <input type="checkbox" name="remember" value="1">
+                    Remember me for 30 days
+                </label>
+
+                <button type="submit" class="btn btn-block">Log in</button>
+            </form>
+
+            <p class="auth-switch">New to ApexLive? <a href="/register">Create an account</a></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ApexLive · A Web Programming course project · All teams and riders are fictional.</p>
+        </div>
+    </footer>
+</body>
+</html>

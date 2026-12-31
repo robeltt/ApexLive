@@ -1,0 +1,27 @@
+info:
+  name: Register
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{process.env.BASE_URL}}/api/auth/register"
+  headers:
+    - name: X-CSRF-Token
+      value: "{{csrf}}"
+  body:
+    type: json
+    data: '{ "username": "testfan", "email": "testfan@example.com", "password": "testpass1" }'
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("csrf", res.body.data.csrf);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

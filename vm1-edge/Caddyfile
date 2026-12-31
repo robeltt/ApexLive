@@ -1,0 +1,28 @@
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	handle /api/internal/* {
+		respond 404
+	}
+
+	handle /api/* {
+		reverse_proxy {$API_UPSTREAM}
+	}
+
+	handle /mqtt {
+		reverse_proxy {$MQTT_WS_UPSTREAM}
+	}
+
+	handle {
+		root * /srv/frontend
+		try_files {path} {path}.html
+		file_server
+	}
+}

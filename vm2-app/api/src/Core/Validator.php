@@ -11,6 +11,7 @@ class Validator
     public const COUNTRY_CODE = '/^[A-Z]{2}$/';
     public const PERSON_NAME = "/^[\\p{L}][\\p{L} '\\-]{0,39}$/u";
     public const DATE = '/^\d{4}-\d{2}-\d{2}$/';
+    public const PASSWORD = '/^(?=.*[A-Za-z])(?=.*\d).{8,72}$/';
 
     private array $errors = [];
 

@@ -1,0 +1,26 @@
+info:
+  name: Login
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{process.env.BASE_URL}}/api/auth/login?X-CSRF-Token={{csrf}}"
+  headers:
+    - name: X-CSRF-Token
+      value: "{{csrf}}"
+  params:
+    - name: X-CSRF-Token
+      value: "{{csrf}}"
+      type: query
+  body:
+    type: json
+    data: '{ "username": "testfan", "password": "testpass1", "remember": true }'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
