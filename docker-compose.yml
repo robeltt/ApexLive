@@ -1,0 +1,3 @@
+include:
+  - vm3-db/docker-compose.yml
+  - vm2-app/docker-compose.yml

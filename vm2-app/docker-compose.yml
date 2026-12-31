@@ -1,4 +1,15 @@
 services:
+  api:
+    build: ./api
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${PRIVATE_IP}:8000:80"
+    volumes:
+      - uploads:/var/www/uploads
+    depends_on:
+      - mosquitto
+
   mosquitto:
     image: eclipse-mosquitto:2
     restart: unless-stopped
@@ -10,3 +21,4 @@ services:
 
 volumes:
   mosq_data: {}
+  uploads: {}
