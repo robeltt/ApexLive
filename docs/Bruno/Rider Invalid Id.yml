@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://127.0.0.1:8000/api/riders/abc
+  url: "{{process.env.BASE_URL}}/api/riders/abc"
   auth: inherit
 
 settings:
