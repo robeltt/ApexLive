@@ -22,7 +22,7 @@ try {
         (string) getenv('DB_PORT'),
         (string) getenv('DB_NAME')
     );
-    $pdo = new PDO($dsn, (string) getenv('DB_USER'), (string) getenv('DB_PASSWORD'), [
+    $pdo = new PDO($dsn, (string) getenv('DB_READ_USER'), (string) getenv('DB_READ_PASSWORD'), [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_TIMEOUT => 3,
     ]);
