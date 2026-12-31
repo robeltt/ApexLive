@@ -1,0 +1,15 @@
+user simulator
+topic read control/#
+topic write race/#
+
+user api
+topic write control/#
+
+user subscriber
+topic read race/#
+
+user viewer
+topic read race/+/telemetry/#
+topic read race/+/lap/#
+topic read race/+/event/#
+topic read race/+/status

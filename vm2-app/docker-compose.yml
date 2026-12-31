@@ -1,0 +1,12 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "${PRIVATE_IP}:9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - mosq_data:/mosquitto/data
+
+volumes:
+  mosq_data: {}
