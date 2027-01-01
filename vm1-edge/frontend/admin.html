@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Dashboard · ApexLive admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/admin.js" defer></script>
+    <script src="/js/admin-dashboard.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="admin-page">
+        <div class="container">
+            <p class="status-message" id="admin-denied" hidden>You do not have permission to open the admin area.</p>
+
+            <div class="admin-layout" id="admin-app" hidden>
+                <aside class="admin-sidebar" aria-labelledby="admin-menu-title">
+                    <h2 id="admin-menu-title">Admin</h2>
+                    <nav aria-label="Admin">
+                        <ul class="admin-menu">
+                            <li data-admin-only><a href="/admin">Dashboard</a></li>
+                            <li data-admin-only><a href="/admin-riders">Riders</a></li>
+                            <li data-admin-only><a href="/admin-teams">Teams</a></li>
+                            <li><a href="/admin-races">Races</a></li>
+                            <li data-admin-only><a href="/admin-users">Users</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <section class="admin-content" aria-labelledby="page-title">
+                    <div class="admin-header">
+                        <div>
+                            <h1 id="page-title">Dashboard</h1>
+                            <p>A quick look at the championship and the site.</p>
+                        </div>
+                    </div>
+
+                    <p class="form-message" id="dashboard-message" role="alert" hidden></p>
+
+                    <ul class="stat-grid" id="counters" aria-label="Counters">
+                        <li class="stat-card"><p class="stat-label">Loading…</p></li>
+                    </ul>
+
+                    <div class="panel-grid">
+                        <article class="panel" aria-labelledby="next-race-title">
+                            <h2 id="next-race-title">Next race</h2>
+                            <div id="next-race"><p class="muted">Loading…</p></div>
+                        </article>
+                        <article class="panel" aria-labelledby="live-race-title">
+                            <h2 id="live-race-title">Live status</h2>
+                            <div id="live-race"><p class="muted">Loading…</p></div>
+                        </article>
+                        <article class="panel" aria-labelledby="last-winner-title">
+                            <h2 id="last-winner-title">Last winner</h2>
+                            <div id="last-winner"><p class="muted">Loading…</p></div>
+                        </article>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table" id="failed-logins">
+                            <caption>Recent failed logins · <span id="failed-count">0</span> in the last 24 hours</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Username</th>
+                                    <th scope="col">IP address</th>
+                                    <th scope="col">When</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td colspan="3" class="muted">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ApexLive · A Web Programming course project · All teams and riders are fictional.</p>
+        </div>
+    </footer>
+</body>
+</html>

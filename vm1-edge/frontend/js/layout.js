@@ -59,7 +59,20 @@ const Layout = {
         $('[data-guest]').prop('hidden', Boolean(user));
         $('[data-user]').prop('hidden', !user);
         $('.nav-user').text(user ? user.username : '');
-        $(document).trigger('session:ready', [user]);
+        this.addAdminLink(user);
+    },
+
+    addAdminLink(user) {
+        if (!user || (user.role !== 'admin' && user.role !== 'steward')) {
+            return;
+        }
+
+        const href = user.role === 'admin' ? '/admin' : '/admin-races';
+        const $link = $('<a>').attr('href', href).text('Admin');
+        if (window.location.pathname.startsWith('/admin')) {
+            $link.attr('aria-current', 'page');
+        }
+        $('.nav-links').append($('<li>').append($link));
     }
 };
 

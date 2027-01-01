@@ -2,8 +2,8 @@ const RegisterPage = {
     init() {
         this.$form = $('#register-form');
 
-        $(document).on('session:ready', (event, user) => {
-            if (user) {
+        Api.loadSession().done(() => {
+            if (Api.user) {
                 window.location.replace('/');
             }
         });

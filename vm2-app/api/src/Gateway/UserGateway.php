@@ -67,4 +67,32 @@ class UserGateway extends TableDataGateway
     {
         $this->db->execute('UPDATE users SET role = :role WHERE id = :id', [':role' => $role, ':id' => $id]);
     }
+
+    public function updateActive(int $id, bool $active): void
+    {
+        $this->db->execute('UPDATE users SET is_active = :is_active WHERE id = :id', [':is_active' => $active, ':id' => $id]);
+    }
+
+    public function delete(int $id): void
+    {
+        $this->db->execute('DELETE FROM users WHERE id = :id', [':id' => $id]);
+    }
+
+    public function search(?string $text, ?string $role): array
+    {
+        $conditions = ['1 = 1'];
+        $params = [];
+
+        if ($text !== null) {
+            $conditions[] = '(username LIKE :text_username OR email LIKE :text_email)';
+            $params[':text_username'] = '%' . $text . '%';
+            $params[':text_email'] = '%' . $text . '%';
+        }
+        if ($role !== null) {
+            $conditions[] = 'role = :role';
+            $params[':role'] = $role;
+        }
+
+        return $this->findBy(implode(' AND ', $conditions), $params);
+    }
 }

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Controller\AdminDashboardController;
+use App\Controller\AdminRaceController;
+use App\Controller\AdminRiderController;
+use App\Controller\AdminTeamController;
+use App\Controller\AdminUserController;
 use App\Controller\AuthController;
 use App\Controller\HealthController;
 use App\Controller\RiderController;
@@ -10,12 +15,15 @@ use App\Core\Container;
 use App\Core\Session;
 use App\Db\DatabaseAdapterFactory;
 use App\Gateway\LoginAttemptGateway;
+use App\Gateway\RaceGateway;
 use App\Gateway\RememberTokenGateway;
 use App\Gateway\RiderGateway;
+use App\Gateway\StatsGateway;
 use App\Gateway\TeamGateway;
 use App\Gateway\UserGateway;
 use App\Service\AuthService;
 use App\Service\CaptchaVerifier;
+use App\Service\RiderPhotoService;
 use App\Service\TurnstileVerifier;
 
 $container = new Container();
@@ -30,10 +38,16 @@ $container->set(CaptchaVerifier::class, fn () => new TurnstileVerifier(
     (string) getenv('TURNSTILE_SECRET_KEY')
 ));
 
+$container->set(RiderPhotoService::class, fn () => new RiderPhotoService('/var/www/uploads/riders', '/uploads/riders'));
+
 $container->set(TeamGateway::class, fn (Container $c) => new TeamGateway($c->get('db.read')));
 $container->set(RiderGateway::class, fn (Container $c) => new RiderGateway($c->get('db.read')));
+$container->set('admin.teams', fn (Container $c) => new TeamGateway($c->get('db.write')));
+$container->set('admin.riders', fn (Container $c) => new RiderGateway($c->get('db.write')));
+$container->set('admin.races', fn (Container $c) => new RaceGateway($c->get('db.write')));
 $container->set(UserGateway::class, fn (Container $c) => new UserGateway($c->get('db.write')));
 $container->set(RememberTokenGateway::class, fn (Container $c) => new RememberTokenGateway($c->get('db.write')));
+$container->set(StatsGateway::class, fn (Container $c) => new StatsGateway($c->get('db.read')));
 $container->set(LoginAttemptGateway::class, fn (Container $c) => new LoginAttemptGateway($c->get('db.write')));
 
 $container->set(AuthService::class, fn (Container $c) => new AuthService(
@@ -48,5 +62,28 @@ $container->set(HealthController::class, fn (Container $c) => new HealthControll
 $container->set(TeamController::class, fn (Container $c) => new TeamController($c->get(TeamGateway::class)));
 $container->set(RiderController::class, fn (Container $c) => new RiderController($c->get(RiderGateway::class)));
 $container->set(AuthController::class, fn (Container $c) => new AuthController($c->get(AuthService::class)));
+$container->set(AdminDashboardController::class, fn (Container $c) => new AdminDashboardController(
+    $c->get(AuthService::class),
+    $c->get(StatsGateway::class)
+));
+$container->set(AdminTeamController::class, fn (Container $c) => new AdminTeamController(
+    $c->get(AuthService::class),
+    $c->get('admin.teams')
+));
+$container->set(AdminRiderController::class, fn (Container $c) => new AdminRiderController(
+    $c->get(AuthService::class),
+    $c->get('admin.riders'),
+    $c->get('admin.teams'),
+    $c->get(RiderPhotoService::class)
+));
+$container->set(AdminRaceController::class, fn (Container $c) => new AdminRaceController(
+    $c->get(AuthService::class),
+    $c->get('admin.races')
+));
+$container->set(AdminUserController::class, fn (Container $c) => new AdminUserController(
+    $c->get(AuthService::class),
+    $c->get(UserGateway::class),
+    $c->get(RememberTokenGateway::class)
+));
 
 return $container;

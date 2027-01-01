@@ -26,6 +26,39 @@ const Api = {
         return this.request('POST', path, data);
     },
 
+    put(path, data) {
+        return this.request('PUT', path, data);
+    },
+
+    patch(path, data) {
+        return this.request('PATCH', path, data);
+    },
+
+    remove(path) {
+        return this.request('DELETE', path);
+    },
+
+    upload(path, formData, onProgress) {
+        return $.ajax({
+            method: 'POST',
+            url: '/api' + path,
+            dataType: 'json',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: this.csrf ? { 'X-CSRF-Token': this.csrf } : {},
+            xhr: () => {
+                const xhr = new XMLHttpRequest();
+                xhr.upload.addEventListener('progress', (event) => {
+                    if (event.lengthComputable && onProgress) {
+                        onProgress(Math.round((event.loaded / event.total) * 100));
+                    }
+                });
+                return xhr;
+            }
+        });
+    },
+
     loadSession() {
         if (!this.session) {
             this.session = this.get('/auth/me').done((response) => {

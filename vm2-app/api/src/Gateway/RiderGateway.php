@@ -56,4 +56,57 @@ class RiderGateway extends TableDataGateway
 
         return $this->findBy(implode(' AND ', $conditions), $params);
     }
+
+    public function insert(array $rider): int
+    {
+        $this->db->execute(
+            'INSERT INTO riders (number, first_name, last_name, team_id, nationality, birth_date, base_pace, is_active)
+             VALUES (:number, :first_name, :last_name, :team_id, :nationality, :birth_date, :base_pace, :is_active)',
+            $this->params($rider)
+        );
+
+        return $this->db->lastInsertId();
+    }
+
+    public function update(int $id, array $rider): void
+    {
+        $this->db->execute(
+            'UPDATE riders
+             SET number = :number, first_name = :first_name, last_name = :last_name, team_id = :team_id,
+                 nationality = :nationality, birth_date = :birth_date, base_pace = :base_pace, is_active = :is_active
+             WHERE id = :id',
+            $this->params($rider) + [':id' => $id]
+        );
+    }
+
+    public function updatePhoto(int $id, ?string $photoPath): void
+    {
+        $this->db->execute('UPDATE riders SET photo_path = :photo_path WHERE id = :id', [':photo_path' => $photoPath, ':id' => $id]);
+    }
+
+    public function delete(int $id): void
+    {
+        $this->db->execute('DELETE FROM riders WHERE id = :id', [':id' => $id]);
+    }
+
+    public function entryCount(int $id): int
+    {
+        $row = $this->db->fetchOne('SELECT COUNT(*) AS entries FROM race_entries WHERE rider_id = :id', [':id' => $id]);
+
+        return (int) ($row['entries'] ?? 0);
+    }
+
+    private function params(array $rider): array
+    {
+        return [
+            ':number' => $rider['number'],
+            ':first_name' => $rider['first_name'],
+            ':last_name' => $rider['last_name'],
+            ':team_id' => $rider['team_id'],
+            ':nationality' => $rider['nationality'],
+            ':birth_date' => $rider['birth_date'],
+            ':base_pace' => (string) $rider['base_pace'],
+            ':is_active' => $rider['is_active'],
+        ];
+    }
 }

@@ -92,6 +92,29 @@ class Validator
         return $this;
     }
 
+    public function boolean(string $field): self
+    {
+        $value = $this->data[$field] ?? null;
+        if ($value !== null && filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) === null) {
+            $this->addError($field, 'Must be true or false.');
+        }
+
+        return $this;
+    }
+
+    public function date(string $field): self
+    {
+        if ($this->isPresent($field)) {
+            $value = (string) $this->data[$field];
+            $parts = explode('-', $value);
+            if (!preg_match(self::DATE, $value) || !checkdate((int) $parts[1], (int) $parts[2], (int) $parts[0])) {
+                $this->addError($field, 'Must be a real date like 2001-05-30.');
+            }
+        }
+
+        return $this;
+    }
+
     public function errors(): array
     {
         return $this->errors;

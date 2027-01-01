@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Teams · ApexLive admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/admin.js" defer></script>
+    <script src="/js/validation.js" defer></script>
+    <script src="/js/admin-teams.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="admin-page">
+        <div class="container">
+            <p class="status-message" id="admin-denied" hidden>You do not have permission to open the admin area.</p>
+
+            <div class="admin-layout" id="admin-app" hidden>
+                <aside class="admin-sidebar" aria-labelledby="admin-menu-title">
+                    <h2 id="admin-menu-title">Admin</h2>
+                    <nav aria-label="Admin">
+                        <ul class="admin-menu">
+                            <li data-admin-only><a href="/admin">Dashboard</a></li>
+                            <li data-admin-only><a href="/admin-riders">Riders</a></li>
+                            <li data-admin-only><a href="/admin-teams">Teams</a></li>
+                            <li><a href="/admin-races">Races</a></li>
+                            <li data-admin-only><a href="/admin-users">Users</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <section class="admin-content" aria-labelledby="page-title">
+                    <div class="admin-header">
+                        <div>
+                            <h1 id="page-title">Teams</h1>
+                            <p>A team can only be deleted once it has no riders.</p>
+                        </div>
+                        <button type="button" class="btn" id="add-team">Add team</button>
+                    </div>
+
+                    <p class="form-message" id="page-message" role="status" hidden></p>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <caption>Teams</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Colour</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Maker</th>
+                                    <th scope="col">Riders</th>
+                                    <th scope="col"><span class="skip-text">Actions</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="team-rows">
+                                <tr><td colspan="5" class="muted">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <dialog class="modal" id="team-dialog" aria-labelledby="team-dialog-title">
+                    <div class="modal-inner">
+                        <div class="modal-header">
+                            <h2 id="team-dialog-title">Add a team</h2>
+                        </div>
+
+                        <form id="team-form" class="form" novalidate>
+                            <p class="form-message" role="alert" hidden></p>
+
+                            <div class="field">
+                                <label for="name">Team name</label>
+                                <input type="text" id="name" name="name" maxlength="60" required aria-describedby="name-error">
+                                <span class="field-error" id="name-error"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="maker">Maker</label>
+                                <input type="text" id="maker" name="maker" maxlength="40" required aria-describedby="maker-error">
+                                <span class="field-error" id="maker-error"></span>
+                            </div>
+
+                            <div class="field">
+                                <label for="color">Team colour</label>
+                                <div class="range-row">
+                                    <input type="color" id="color" name="color" value="#e10600" aria-describedby="color-error">
+                                    <output id="color-value" for="color">#E10600</output>
+                                </div>
+                                <span class="field-error" id="color-error"></span>
+                            </div>
+
+                            <div class="modal-actions">
+                                <button type="button" class="btn btn-outline" id="team-cancel">Close</button>
+                                <button type="submit" class="btn" id="team-submit">Add team</button>
+                            </div>
+                        </form>
+                    </div>
+                </dialog>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ApexLive · A Web Programming course project · All teams and riders are fictional.</p>
+        </div>
+    </footer>
+</body>
+</html>

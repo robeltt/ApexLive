@@ -11,7 +11,11 @@ RUN composer dump-autoload --no-dev --optimize
 
 FROM php:8.3-apache
 
-RUN docker-php-ext-install pdo_mysql \
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libjpeg62-turbo-dev libpng-dev libwebp-dev \
+ && rm -rf /var/lib/apt/lists/* \
+ && docker-php-ext-configure gd --with-jpeg --with-webp \
+ && docker-php-ext-install pdo_mysql gd \
  && a2enmod rewrite headers remoteip \
  && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
@@ -22,5 +26,5 @@ WORKDIR /var/www/app
 
 COPY --from=vendor /app /var/www/app
 
-RUN mkdir -p /var/www/uploads \
- && chown www-data:www-data /var/www/uploads
+RUN mkdir -p /var/www/uploads/riders \
+ && chown -R www-data:www-data /var/www/uploads

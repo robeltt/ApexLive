@@ -1,6 +1,6 @@
 const Home = {
     init() {
-        $(document).on('session:ready', (event, user) => this.showWelcome(user));
+        Api.loadSession().always(() => this.showWelcome(Api.user));
         this.loadTeams();
     },
 

@@ -16,6 +16,10 @@
 		reverse_proxy {$API_UPSTREAM}
 	}
 
+	handle /uploads/riders/* {
+		reverse_proxy {$API_UPSTREAM}
+	}
+
 	handle /mqtt {
 		reverse_proxy {$MQTT_WS_UPSTREAM}
 	}

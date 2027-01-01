@@ -1,0 +1,465 @@
+.admin-page {
+    padding: clamp(1.5rem, 4vw, 2.5rem) 0 3rem;
+}
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.admin-sidebar {
+    position: sticky;
+    top: 5.5rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.admin-sidebar h2 {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.admin-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+}
+
+.admin-menu a {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-small);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.admin-menu a:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.admin-menu a[aria-current="page"] {
+    background: var(--accent);
+    color: var(--accent-contrast);
+}
+
+.admin-content {
+    min-width: 0;
+}
+
+.admin-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-header h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.admin-header p {
+    margin: 0.25rem 0 0;
+    color: var(--text-muted);
+}
+
+.stat-grid {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 1rem;
+}
+
+.stat-card,
+.panel {
+    padding: 1.1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.stat-label {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.stat-total {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.panel h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.panel p {
+    margin: 0.2rem 0;
+}
+
+.panel-title {
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.winner {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+.badge-live {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+.badge-success {
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 45%, transparent);
+}
+
+.badge-danger {
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+}
+
+.table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.data-table caption {
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font-weight: 700;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.65rem 1rem;
+    text-align: left;
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.data-table thead th {
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--bg-soft);
+}
+
+.data-table tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+.data-table tr.is-inactive td {
+    opacity: 0.55;
+}
+
+.row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: flex-end;
+}
+
+.btn-danger {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: var(--danger);
+    color: #ffffff;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: end;
+    margin-bottom: 1rem;
+}
+
+.toolbar .field {
+    min-width: 180px;
+}
+
+.field select,
+.field input[type="search"],
+.field input[type="date"],
+.field input[type="datetime-local"],
+.field input[type="file"] {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+.field input[type="color"] {
+    width: 4rem;
+    height: 2.6rem;
+    padding: 0.2rem;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.field input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+.field select:focus,
+.field input[type="search"]:focus,
+.field input[type="date"]:focus,
+.field input[type="datetime-local"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.field select[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+.range-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.range-row output {
+    min-width: 5.5rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.modal {
+    width: min(100% - 2rem, 560px);
+    max-height: calc(100vh - 2rem);
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-inner {
+    padding: 1.5rem;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.photo-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.photo-preview {
+    width: 96px;
+    height: 96px;
+    flex: none;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    object-fit: cover;
+}
+
+.rider-thumb {
+    display: inline-block;
+    vertical-align: middle;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+}
+
+progress {
+    width: 100%;
+    height: 0.6rem;
+    accent-color: var(--accent);
+}
+
+.grid-editor {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.grid-editor li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+.grid-pos {
+    min-width: 2rem;
+    font-family: var(--font-display);
+}
+
+.grid-editor .grow {
+    flex: 1;
+}
+
+.photo-box .grow {
+    flex: 1;
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+fieldset.field {
+    margin: 0;
+    padding: 0.9rem 1rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+    gap: 0.6rem;
+}
+
+fieldset.field legend {
+    padding: 0 0.4rem;
+    font-weight: 600;
+}
+
+.skip-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .admin-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-sidebar {
+        position: static;
+        min-width: 0;
+    }
+
+    .admin-menu {
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 0.55rem 0.6rem;
+    }
+}

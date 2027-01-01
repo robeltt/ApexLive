@@ -13,7 +13,8 @@ class Request
         private string $path,
         private array $query,
         private array $body,
-        private array $server
+        private array $server,
+        private array $files = []
     ) {
     }
 
@@ -23,7 +24,7 @@ class Request
         $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
         $path = rtrim($path, '/') ?: '/';
 
-        return new self($method, $path, $_GET, self::readBody(), $_SERVER);
+        return new self($method, $path, $_GET, self::readBody(), $_SERVER, $_FILES);
     }
 
     private static function readBody(): array
@@ -74,6 +75,16 @@ class Request
         return $this->body;
     }
 
+    public function file(string $name): ?array
+    {
+        $file = $this->files[$name] ?? null;
+        if (!is_array($file) || !is_string($file['tmp_name'] ?? null) || !is_int($file['error'] ?? null)) {
+            return null;
+        }
+
+        return $file;
+    }
+
     public function param(string $name): ?string
     {
         return $this->params[$name] ?? null;
@@ -93,6 +104,11 @@ class Request
         $value = $this->server[$key] ?? null;
 
         return is_string($value) ? $value : null;
+    }
+
+    public function contentLength(): int
+    {
+        return (int) ($this->server['CONTENT_LENGTH'] ?? 0);
     }
 
     public function clientIp(): string

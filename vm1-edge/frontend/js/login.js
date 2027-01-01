@@ -4,9 +4,9 @@ const LoginPage = {
     init() {
         this.$form = $('#login-form');
 
-        $(document).on('session:ready', (event, user) => {
-            if (user) {
-                window.location.replace('/');
+        Api.loadSession().done(() => {
+            if (Api.user) {
+                window.location.replace(this.homeFor(Api.user));
             }
         });
 
@@ -40,8 +40,8 @@ const LoginPage = {
 
         Api.loadSession().always(() => {
             Api.post('/auth/login', payload)
-                .done(() => {
-                    window.location.href = '/';
+                .done((response) => {
+                    window.location.href = this.homeFor(response.data.user);
                 })
                 .fail((xhr) => {
                     const details = Api.errorDetails(xhr);
@@ -54,6 +54,16 @@ const LoginPage = {
                     Form.setBusy($form, false);
                 });
         });
+    },
+
+    homeFor(user) {
+        if (user.role === 'admin') {
+            return '/admin';
+        }
+        if (user.role === 'steward') {
+            return '/admin-races';
+        }
+        return '/';
     },
 
     showCaptcha() {

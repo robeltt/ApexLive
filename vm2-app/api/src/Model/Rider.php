@@ -69,6 +69,11 @@ class Rider implements JsonSerializable
         return $this->basePace;
     }
 
+    public function getPhotoPath(): ?string
+    {
+        return $this->photoPath;
+    }
+
     public function isActive(): bool
     {
         return $this->active;
