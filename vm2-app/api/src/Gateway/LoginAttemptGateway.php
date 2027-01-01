@@ -37,4 +37,26 @@ class LoginAttemptGateway
 
         return (int) ($row['failures'] ?? 0);
     }
+
+    public function activityByUsername(int $hours): array
+    {
+        $rows = $this->db->fetchAll(
+            'SELECT username,
+                    DATE_FORMAT(MAX(CASE WHEN success = TRUE THEN attempted_at END), \'%Y-%m-%dT%H:%i:%sZ\') AS last_login,
+                    SUM(success = FALSE AND attempted_at > UTC_TIMESTAMP() - INTERVAL :hours HOUR) AS failed_recent
+             FROM login_attempts
+             GROUP BY username',
+            [':hours' => $hours]
+        );
+
+        $activity = [];
+        foreach ($rows as $row) {
+            $activity[$row['username']] = [
+                'last_login' => $row['last_login'],
+                'failed_logins' => (int) $row['failed_recent'],
+            ];
+        }
+
+        return $activity;
+    }
 }

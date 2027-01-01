@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Users · ApexLive admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/admin.js" defer></script>
+    <script src="/js/admin-users.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="admin-page">
+        <div class="container">
+            <p class="status-message" id="admin-denied" hidden>You do not have permission to open the admin area.</p>
+
+            <div class="admin-layout" id="admin-app" hidden>
+                <aside class="admin-sidebar" aria-labelledby="admin-menu-title">
+                    <h2 id="admin-menu-title">Admin</h2>
+                    <nav aria-label="Admin">
+                        <ul class="admin-menu">
+                            <li data-admin-only><a href="/admin">Dashboard</a></li>
+                            <li data-admin-only><a href="/admin-riders">Riders</a></li>
+                            <li data-admin-only><a href="/admin-teams">Teams</a></li>
+                            <li><a href="/admin-races">Races</a></li>
+                            <li data-admin-only><a href="/admin-users">Users</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <section class="admin-content" aria-labelledby="page-title">
+                    <div class="admin-header">
+                        <div>
+                            <h1 id="page-title">Users</h1>
+                            <p>Change roles, check login activity, disable accounts or remove them.</p>
+                        </div>
+                    </div>
+
+                    <p class="form-message" id="page-message" role="status" hidden></p>
+
+                    <div class="toolbar">
+                        <div class="field">
+                            <label for="user-search">Search</label>
+                            <input type="search" id="user-search" maxlength="60" placeholder="Username or email">
+                        </div>
+                        <div class="field">
+                            <label for="role-filter">Role</label>
+                            <select id="role-filter">
+                                <option value="">All roles</option>
+                                <option value="user">Fan</option>
+                                <option value="steward">Steward</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <caption>Users · <span id="user-count">0</span></caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">User</th>
+                                    <th scope="col">Role</th>
+                                    <th scope="col">Last login</th>
+                                    <th scope="col"><abbr title="Failed logins in the last 24 hours">Failed (24h)</abbr></th>
+                                    <th scope="col">Joined</th>
+                                    <th scope="col"><span class="skip-text">Actions</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-rows">
+                                <tr><td colspan="6" class="muted">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2027 ApexLive · Live motorcycle racing</p>
+        </div>
+    </footer>
+</body>
+</html>

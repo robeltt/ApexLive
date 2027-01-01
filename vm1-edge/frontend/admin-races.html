@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Races · ApexLive admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/admin.js" defer></script>
+    <script src="/js/validation.js" defer></script>
+    <script src="/js/admin-races.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="admin-page">
+        <div class="container">
+            <p class="status-message" id="admin-denied" hidden>You do not have permission to open the admin area.</p>
+
+            <div class="admin-layout" id="admin-app" hidden>
+                <aside class="admin-sidebar" aria-labelledby="admin-menu-title">
+                    <h2 id="admin-menu-title">Admin</h2>
+                    <nav aria-label="Admin">
+                        <ul class="admin-menu">
+                            <li data-admin-only><a href="/admin">Dashboard</a></li>
+                            <li data-admin-only><a href="/admin-riders">Riders</a></li>
+                            <li data-admin-only><a href="/admin-teams">Teams</a></li>
+                            <li><a href="/admin-races">Races</a></li>
+                            <li data-admin-only><a href="/admin-users">Users</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <section class="admin-content" aria-labelledby="page-title">
+                    <div class="admin-header">
+                        <div>
+                            <h1 id="page-title">Races</h1>
+                            <p>Schedule races with their starting grid and download results.</p>
+                        </div>
+                        <button type="button" class="btn" id="add-race">Add race</button>
+                    </div>
+
+                    <p class="form-message" id="page-message" role="status" hidden></p>
+
+                    <div class="toolbar">
+                        <div class="field">
+                            <label for="status-filter">Status</label>
+                            <select id="status-filter">
+                                <option value="">All races</option>
+                                <option value="scheduled">Scheduled</option>
+                                <option value="live">Live</option>
+                                <option value="finished">Finished</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <caption>Races · <span id="race-count">0</span></caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Race</th>
+                                    <th scope="col">Track</th>
+                                    <th scope="col">Laps</th>
+                                    <th scope="col">Start</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Grid</th>
+                                    <th scope="col"><span class="skip-text">Actions</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="race-rows">
+                                <tr><td colspan="7" class="muted">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <dialog class="modal modal-wide" id="race-dialog" aria-labelledby="race-dialog-title">
+                    <div class="modal-inner">
+                        <div class="modal-header">
+                            <h2 id="race-dialog-title">Add a race</h2>
+                        </div>
+
+                        <form id="race-form" class="form" novalidate>
+                            <p class="form-message" role="alert" hidden></p>
+
+                            <fieldset class="field">
+                                <legend>Race details</legend>
+
+                                <div class="field">
+                                    <label for="name">Name</label>
+                                    <input type="text" id="name" name="name" minlength="3" maxlength="80" required placeholder="Grand Prix of Italy" aria-describedby="name-error">
+                                    <span class="field-error" id="name-error"></span>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="field">
+                                        <label for="track">Track</label>
+                                        <input type="text" id="track" name="track" list="track-names" minlength="2" maxlength="60" required autocomplete="off" placeholder="Mugello" aria-describedby="track-error">
+                                        <datalist id="track-names"></datalist>
+                                        <span class="field-error" id="track-error"></span>
+                                    </div>
+                                    <div class="field">
+                                        <label for="laps">Laps</label>
+                                        <input type="number" id="laps" name="laps" min="1" max="50" step="1" required aria-describedby="laps-error">
+                                        <span class="field-error" id="laps-error"></span>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <label for="scheduled_at">Start time</label>
+                                    <input type="datetime-local" id="scheduled_at" name="scheduled_at" required aria-describedby="scheduled_at-hint scheduled_at-error">
+                                    <span class="field-hint" id="scheduled_at-hint">In your local time.</span>
+                                    <span class="field-error" id="scheduled_at-error"></span>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="field">
+                                <legend>Starting grid</legend>
+                                <p class="field-hint">Add the riders who take part. Use the arrows to set the order. P1 starts at the front.</p>
+
+                                <div class="grid-tools">
+                                    <div class="field">
+                                        <label for="grid-rider">Add a rider</label>
+                                        <select id="grid-rider">
+                                            <option value="">Choose a rider</option>
+                                        </select>
+                                    </div>
+                                    <div class="row-actions">
+                                        <button type="button" class="btn btn-outline btn-small" id="grid-add">Add to grid</button>
+                                        <button type="button" class="btn btn-outline btn-small" id="grid-fill">Add all riders</button>
+                                        <button type="button" class="btn btn-outline btn-small" id="grid-shuffle">Shuffle</button>
+                                        <button type="button" class="btn btn-danger btn-small" id="grid-clear">Clear</button>
+                                    </div>
+                                </div>
+
+                                <ol class="grid-editor" id="grid-list" aria-label="Grid order"></ol>
+                                <span class="field-error" id="entries-error"></span>
+                            </fieldset>
+
+                            <div class="modal-actions">
+                                <button type="button" class="btn btn-outline" id="race-cancel">Cancel</button>
+                                <button type="submit" class="btn" id="race-submit">Add race</button>
+                            </div>
+                        </form>
+                    </div>
+                </dialog>
+
+                <dialog class="modal" id="view-dialog" aria-labelledby="view-dialog-title">
+                    <div class="modal-inner">
+                        <div class="modal-header">
+                            <h2 id="view-dialog-title">Grid</h2>
+                        </div>
+                        <p class="muted" id="view-info"></p>
+                        <ol class="grid-editor" id="view-list" aria-label="Grid order"></ol>
+                        <div class="modal-actions">
+                            <button type="button" class="btn btn-outline" id="view-close">Close</button>
+                        </div>
+                    </div>
+                </dialog>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2027 ApexLive · Live motorcycle racing, lap by lap · All teams and riders are fictional.</p>
+        </div>
+    </footer>
+</body>
+</html>

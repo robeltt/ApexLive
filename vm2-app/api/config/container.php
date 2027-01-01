@@ -83,7 +83,8 @@ $container->set(AdminRaceController::class, fn (Container $c) => new AdminRaceCo
 $container->set(AdminUserController::class, fn (Container $c) => new AdminUserController(
     $c->get(AuthService::class),
     $c->get(UserGateway::class),
-    $c->get(RememberTokenGateway::class)
+    $c->get(RememberTokenGateway::class),
+    $c->get(LoginAttemptGateway::class)
 ));
 
 return $container;

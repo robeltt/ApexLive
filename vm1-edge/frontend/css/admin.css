@@ -177,6 +177,7 @@
 }
 
 .table-wrap {
+    position: relative;
     overflow-x: auto;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -319,6 +320,10 @@
     box-shadow: var(--shadow);
 }
 
+.modal-wide {
+    width: min(100% - 2rem, 720px);
+}
+
 .modal::backdrop {
     background: rgba(0, 0, 0, 0.6);
 }
@@ -434,6 +439,50 @@ fieldset.field legend {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+}
+
+.data-table select {
+    padding: 0.35rem 0.5rem;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.data-table select:disabled {
+    opacity: 0.6;
+}
+
+.user-email {
+    display: block;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.data-table abbr {
+    text-decoration: none;
+    cursor: help;
+}
+
+.data-table time {
+    white-space: nowrap;
+}
+
+.grid-tools {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.grid-tools .row-actions {
+    justify-content: flex-start;
+}
+
+.grid-editor {
+    max-height: 45vh;
+    overflow-y: auto;
 }
 
 @media (max-width: 900px) {

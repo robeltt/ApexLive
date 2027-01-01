@@ -10,6 +10,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\ValidationException;
 use App\Core\Validator;
+use App\Gateway\LoginAttemptGateway;
 use App\Gateway\RememberTokenGateway;
 use App\Gateway\UserGateway;
 use App\Model\User;
@@ -17,8 +18,14 @@ use App\Service\AuthService;
 
 class AdminUserController extends AdminController
 {
-    public function __construct(AuthService $auth, private UserGateway $users, private RememberTokenGateway $tokens)
-    {
+    private const FAILED_LOGIN_HOURS = 24;
+
+    public function __construct(
+        AuthService $auth,
+        private UserGateway $users,
+        private RememberTokenGateway $tokens,
+        private LoginAttemptGateway $attempts
+    ) {
         parent::__construct($auth);
     }
 
@@ -32,7 +39,10 @@ class AdminUserController extends AdminController
             ->in('role', User::ROLES)
             ->validate();
 
-        return $this->ok($this->users->search($filters['q'] ?: null, $filters['role'] ?: null));
+        $users = $this->users->search($filters['q'] ?: null, $filters['role'] ?: null);
+        $activity = $this->attempts->activityByUsername(self::FAILED_LOGIN_HOURS);
+
+        return $this->ok(array_map(fn (User $user): array => $this->withActivity($user, $activity), $users));
     }
 
     public function update(Request $request): Response
@@ -76,7 +86,9 @@ class AdminUserController extends AdminController
             }
         }
 
-        return $this->ok($this->users->findById($user->getId()));
+        $activity = $this->attempts->activityByUsername(self::FAILED_LOGIN_HOURS);
+
+        return $this->ok($this->withActivity($this->users->findById($user->getId()), $activity));
     }
 
     public function delete(Request $request): Response
@@ -91,6 +103,11 @@ class AdminUserController extends AdminController
         $this->users->delete($user->getId());
 
         return Response::noContent();
+    }
+
+    private function withActivity(User $user, array $activity): array
+    {
+        return $user->jsonSerialize() + ($activity[$user->getUsername()] ?? ['last_login' => null, 'failed_logins' => 0]);
     }
 
     private function existingUser(Request $request): User
