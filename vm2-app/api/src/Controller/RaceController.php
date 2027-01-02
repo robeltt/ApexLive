@@ -30,14 +30,14 @@ class RaceController extends BaseController
             'winner' => $race->isFinished() ? ($winners[$race->getId()] ?? null) : null,
         ], $this->races->findByStatus($filters['status'] ?: null));
 
-        return $this->ok($races);
+        return $this->cached($request, $this->ok($races));
     }
 
     public function show(Request $request): Response
     {
         $race = $this->existingRace($request);
 
-        return $this->ok(['race' => $race, 'entries' => $this->races->classification($race->getId())]);
+        return $this->cached($request, $this->ok(['race' => $race, 'entries' => $this->races->classification($race->getId())]));
     }
 
     public function printResults(Request $request): Response
@@ -52,7 +52,7 @@ class RaceController extends BaseController
             'entries' => $this->races->classification($race->getId()),
         ]);
 
-        return (new Response(200, $html))->withHeader('Content-Type', 'text/html; charset=utf-8');
+        return $this->cached($request, (new Response(200, $html))->withHeader('Content-Type', 'text/html; charset=utf-8'));
     }
 
     private function existingRace(Request $request): Race

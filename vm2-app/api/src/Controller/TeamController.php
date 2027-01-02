@@ -17,7 +17,7 @@ class TeamController extends BaseController
 
     public function index(Request $request): Response
     {
-        return $this->ok($this->teams->findAll());
+        return $this->cached($request, $this->ok($this->teams->findAll()));
     }
 
     public function show(Request $request): Response
@@ -27,6 +27,6 @@ class TeamController extends BaseController
             throw new NotFoundException('Team not found.');
         }
 
-        return $this->ok($team);
+        return $this->cached($request, $this->ok($team));
     }
 }

@@ -1,5 +1,6 @@
 const Home = {
     LEADERS: 3,
+    START_CHECK_MS: 6000,
     timer: null,
 
     init() {
@@ -26,7 +27,7 @@ const Home = {
             .text(start.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
         $('#next-name').text(race.name);
         $('#next-track').text(race.track + ' · ' + race.laps + ' laps · ' + race.entry_count + ' riders');
-        $('#next-link').attr('href', '/race?id=' + race.id).text(live || race.entry_count < 3 ? 'Open race' : 'Predict the podium');
+        $('#next-link').attr('href', '/race?id=' + race.id).text(live ? 'Watch live' : race.entry_count < 3 ? 'Open race' : 'Predict the podium');
         $('#next-countdown').prop('hidden', Boolean(live));
         $('#season, #next-race').prop('hidden', false);
 
@@ -40,7 +41,8 @@ const Home = {
         const seconds = Math.floor((start - Date.now()) / 1000);
         if (seconds <= 0) {
             clearInterval(this.timer);
-            $('#next-countdown').text('Waiting to start');
+            $('#next-countdown').text('Starting now');
+            setTimeout(() => Api.get('/races').done((response) => this.showNextRace(response.data)), this.START_CHECK_MS);
             return;
         }
         const days = Math.floor(seconds / 86400);

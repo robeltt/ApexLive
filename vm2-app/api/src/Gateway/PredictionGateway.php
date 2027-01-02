@@ -69,6 +69,37 @@ class PredictionGateway extends TableDataGateway
         return array_map(fn (array $row): int => (int) $row['rider_id'], $rows);
     }
 
+    public function picksForRace(int $raceId): array
+    {
+        $rows = $this->db->fetchAll(
+            'SELECT id, p1_rider_id, p2_rider_id, p3_rider_id FROM predictions WHERE race_id = :race_id',
+            [':race_id' => $raceId]
+        );
+
+        $picks = [];
+        foreach ($rows as $row) {
+            $picks[(int) $row['id']] = [(int) $row['p1_rider_id'], (int) $row['p2_rider_id'], (int) $row['p3_rider_id']];
+        }
+
+        return $picks;
+    }
+
+    public function awardPoints(int $predictionId, int $points): void
+    {
+        $this->db->execute(
+            'UPDATE predictions SET points_awarded = :points WHERE id = :id',
+            [':points' => $points, ':id' => $predictionId]
+        );
+    }
+
+    public function clearPoints(int $raceId): void
+    {
+        $this->db->execute(
+            'UPDATE predictions SET points_awarded = NULL WHERE race_id = :race_id',
+            [':race_id' => $raceId]
+        );
+    }
+
     public function save(int $userId, int $raceId, int $first, int $second, int $third): void
     {
         $this->db->execute(

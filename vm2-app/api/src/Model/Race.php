@@ -51,9 +51,19 @@ class Race implements JsonSerializable
         return $this->name;
     }
 
+    public function getTrack(): string
+    {
+        return $this->track;
+    }
+
     public function getLaps(): int
     {
         return $this->laps;
+    }
+
+    public function getStartedAt(): ?string
+    {
+        return $this->startedAt;
     }
 
     public function getStatus(): string

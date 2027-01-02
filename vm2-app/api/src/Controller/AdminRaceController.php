@@ -13,6 +13,9 @@ use App\Core\Validator;
 use App\Gateway\RaceGateway;
 use App\Model\Race;
 use App\Service\AuthService;
+use App\Service\RaceService;
+use App\Service\StandingsService;
+use App\Service\TrackCatalog;
 use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
@@ -21,8 +24,13 @@ class AdminRaceController extends AdminController
 {
     private const CSV_HEADER = ['Position', 'Number', 'Rider', 'Team', 'Grid', 'Total time (s)', 'Gap (s)', 'Points'];
 
-    public function __construct(AuthService $auth, private RaceGateway $races)
-    {
+    public function __construct(
+        AuthService $auth,
+        private RaceGateway $races,
+        private RaceService $raceService,
+        private StandingsService $standings,
+        private TrackCatalog $tracks
+    ) {
         parent::__construct($auth);
     }
 
@@ -72,6 +80,7 @@ class AdminRaceController extends AdminController
         }
 
         $this->races->delete($race->getId());
+        $this->standings->clear();
 
         return Response::noContent();
     }
@@ -88,6 +97,27 @@ class AdminRaceController extends AdminController
         $race = $this->races->findById($race->getId());
 
         return $this->ok(['race' => $race, 'entries' => $this->entries($race)]);
+    }
+
+    public function startNow(Request $request): Response
+    {
+        $this->stewardOrAdmin($request);
+
+        return $this->ok($this->raceService->start($this->idParam($request)));
+    }
+
+    public function abort(Request $request): Response
+    {
+        $this->stewardOrAdmin($request);
+
+        return $this->ok($this->raceService->abort($this->idParam($request)));
+    }
+
+    public function reset(Request $request): Response
+    {
+        $this->stewardOrAdmin($request);
+
+        return $this->ok($this->raceService->reset($this->idParam($request)));
     }
 
     public function exportResults(Request $request): Response
@@ -170,10 +200,14 @@ class AdminRaceController extends AdminController
 
         $errors = (new Validator($race))
             ->required('name')->length('name', 3, 80)
-            ->required('track')->length('track', 2, 60)
+            ->required('track')
             ->required('laps')->integer('laps', 1, 50)
             ->required('scheduled_at')
             ->errors();
+
+        if (!isset($errors['track']) && !in_array($race['track'], $this->tracks->names(), true)) {
+            $errors['track'] = 'Choose a track from the list.';
+        }
 
         $scheduledAt = null;
         if (!isset($errors['scheduled_at'])) {

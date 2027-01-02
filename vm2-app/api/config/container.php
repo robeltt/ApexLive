@@ -11,11 +11,14 @@ use App\Controller\AdminUserController;
 use App\Controller\AuthController;
 use App\Controller\FavouriteController;
 use App\Controller\HealthController;
+use App\Controller\InternalRaceController;
+use App\Controller\LiveController;
 use App\Controller\PredictionController;
 use App\Controller\RaceController;
 use App\Controller\RiderController;
 use App\Controller\StandingsController;
 use App\Controller\TeamController;
+use App\Controller\TrackController;
 use App\Core\Cache;
 use App\Core\Container;
 use App\Core\Session;
@@ -34,9 +37,16 @@ use App\Gateway\UserGateway;
 use App\Service\AccountService;
 use App\Service\AuthService;
 use App\Service\CaptchaVerifier;
+use App\Service\MqttRaceControl;
 use App\Service\PredictionService;
+use App\Service\RaceControl;
+use App\Service\RaceScheduler;
+use App\Service\RaceService;
+use App\Service\RiderCatalog;
 use App\Service\RiderPhotoService;
+use App\Service\ScoringService;
 use App\Service\StandingsService;
+use App\Service\TrackCatalog;
 use App\Service\TurnstileVerifier;
 
 $container = new Container();
@@ -72,9 +82,38 @@ $container->set(PredictionService::class, fn (Container $c) => new PredictionSer
     $c->get(PredictionGateway::class)
 ));
 
+$container->set(RaceControl::class, fn () => new MqttRaceControl(
+    (string) getenv('MQTT_HOST'),
+    (int) getenv('MQTT_PORT'),
+    (string) getenv('MQTT_API_USER'),
+    (string) getenv('MQTT_API_PASSWORD')
+));
+$container->set(RaceService::class, fn (Container $c) => new RaceService(
+    $c->get('db.write'),
+    $c->get('admin.races'),
+    $c->get(RaceControl::class),
+    $c->get(PredictionGateway::class),
+    $c->get(ScoringService::class),
+    $c->get(StandingsService::class)
+));
+$container->set(RaceScheduler::class, fn (Container $c) => new RaceScheduler(
+    $c->get('admin.races'),
+    $c->get(RaceService::class)
+));
+$container->set(ScoringService::class, fn () => new ScoringService());
+$container->set(InternalRaceController::class, fn (Container $c) => new InternalRaceController(
+    $c->get(RaceService::class),
+    (string) getenv('INTERNAL_SECRET')
+));
+
 $container->set(Cache::class, fn () => new Cache());
 $container->set(StandingsService::class, fn (Container $c) => new StandingsService(
     $c->get(StandingsGateway::class),
+    $c->get(Cache::class)
+));
+
+$container->set(RiderCatalog::class, fn (Container $c) => new RiderCatalog(
+    $c->get(RiderGateway::class),
     $c->get(Cache::class)
 ));
 
@@ -96,12 +135,22 @@ $container->set(HealthController::class, fn (Container $c) => new HealthControll
 $container->set(TeamController::class, fn (Container $c) => new TeamController($c->get(TeamGateway::class)));
 $container->set(RiderController::class, fn (Container $c) => new RiderController(
     $c->get(RiderGateway::class),
-    $c->get(RiderStatsGateway::class)
+    $c->get(RiderStatsGateway::class),
+    $c->get(RiderCatalog::class)
 ));
 $container->set(AuthController::class, fn (Container $c) => new AuthController($c->get(AuthService::class)));
 $container->set(RaceController::class, fn (Container $c) => new RaceController(
     $c->get(RaceGateway::class),
     dirname(__DIR__) . '/templates'
+));
+$container->set(TrackCatalog::class, fn () => new TrackCatalog(__DIR__ . '/tracks.json'));
+$container->set(TrackController::class, fn (Container $c) => new TrackController($c->get(TrackCatalog::class)));
+$container->set(LiveController::class, fn (Container $c) => new LiveController(
+    $c->get(AuthService::class),
+    $c->get(RaceGateway::class),
+    $c->get(TrackCatalog::class),
+    (string) getenv('MQTT_VIEWER_USER'),
+    (string) getenv('MQTT_VIEWER_PASSWORD')
 ));
 $container->set(FavouriteController::class, fn (Container $c) => new FavouriteController(
     $c->get(AuthService::class),
@@ -125,18 +174,23 @@ $container->set(AdminDashboardController::class, fn (Container $c) => new AdminD
 $container->set(AdminTeamController::class, fn (Container $c) => new AdminTeamController(
     $c->get(AuthService::class),
     $c->get('admin.teams'),
-    $c->get(StandingsService::class)
+    $c->get(StandingsService::class),
+    $c->get(RiderCatalog::class)
 ));
 $container->set(AdminRiderController::class, fn (Container $c) => new AdminRiderController(
     $c->get(AuthService::class),
     $c->get('admin.riders'),
     $c->get('admin.teams'),
     $c->get(RiderPhotoService::class),
-    $c->get(StandingsService::class)
+    $c->get(StandingsService::class),
+    $c->get(RiderCatalog::class)
 ));
 $container->set(AdminRaceController::class, fn (Container $c) => new AdminRaceController(
     $c->get(AuthService::class),
-    $c->get('admin.races')
+    $c->get('admin.races'),
+    $c->get(RaceService::class),
+    $c->get(StandingsService::class),
+    $c->get(TrackCatalog::class)
 ));
 $container->set(AdminUserController::class, fn (Container $c) => new AdminUserController(
     $c->get(AuthService::class),

@@ -10,14 +10,64 @@ services:
     depends_on:
       - mosquitto
 
+  scheduler:
+    build: ./api
+    restart: unless-stopped
+    init: true
+    stop_signal: SIGTERM
+    env_file: .env
+    command: ["php", "bin/scheduler.php"]
+    depends_on:
+      - mosquitto
+
   mosquitto:
     image: eclipse-mosquitto:2
     restart: unless-stopped
+    command: ["sh", "/mosquitto/config/start.sh"]
+    environment:
+      MQTT_API_USER: ${MQTT_API_USER}
+      MQTT_API_PASSWORD: ${MQTT_API_PASSWORD}
+      MQTT_SIMULATOR_USER: ${MQTT_SIMULATOR_USER}
+      MQTT_SIMULATOR_PASSWORD: ${MQTT_SIMULATOR_PASSWORD}
+      MQTT_SUBSCRIBER_USER: ${MQTT_SUBSCRIBER_USER}
+      MQTT_SUBSCRIBER_PASSWORD: ${MQTT_SUBSCRIBER_PASSWORD}
+      MQTT_VIEWER_USER: ${MQTT_VIEWER_USER}
+      MQTT_VIEWER_PASSWORD: ${MQTT_VIEWER_PASSWORD}
     ports:
       - "${PRIVATE_IP}:9001:9001"
     volumes:
       - ./mosquitto/config:/mosquitto/config:ro
       - mosq_data:/mosquitto/data
+
+  simulator:
+    build: ./simulator
+    restart: unless-stopped
+    environment:
+      MQTT_HOST: ${MQTT_HOST}
+      MQTT_PORT: ${MQTT_PORT}
+      MQTT_SIMULATOR_USER: ${MQTT_SIMULATOR_USER}
+      MQTT_SIMULATOR_PASSWORD: ${MQTT_SIMULATOR_PASSWORD}
+    depends_on:
+      - mosquitto
+
+  subscriber:
+    build: ./subscriber
+    restart: unless-stopped
+    environment:
+      MQTT_HOST: ${MQTT_HOST}
+      MQTT_PORT: ${MQTT_PORT}
+      MQTT_SUBSCRIBER_USER: ${MQTT_SUBSCRIBER_USER}
+      MQTT_SUBSCRIBER_PASSWORD: ${MQTT_SUBSCRIBER_PASSWORD}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_WRITE_USER: ${DB_WRITE_USER}
+      DB_WRITE_PASSWORD: ${DB_WRITE_PASSWORD}
+      API_INTERNAL_URL: http://api
+      INTERNAL_SECRET: ${INTERNAL_SECRET:?Add INTERNAL_SECRET to vm2-app/.env}
+    depends_on:
+      - mosquitto
+      - api
 
 volumes:
   mosq_data: {}

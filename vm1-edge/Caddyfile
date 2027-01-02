@@ -2,10 +2,17 @@
 	encode zstd gzip
 
 	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://code.jquery.com https://cdn.jsdelivr.net/npm/chart.js@4.6.5/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/mqtt@5.18.1/ https://challenges.cloudflare.com; style-src 'self' https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; img-src 'self' data: https://upload.wikimedia.org https://tile.openstreetmap.org; connect-src 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		-Server
+	}
+
+	request_body {
+		max_size 20MB
 	}
 
 	handle /api/internal/* {

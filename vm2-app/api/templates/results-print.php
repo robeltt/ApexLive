@@ -25,29 +25,7 @@ $start = new DateTimeImmutable($race['scheduled_at']);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>Results · <?= $e($race['name']) ?> · ApexLive</title>
-    <style>
-        body { margin: 0; padding: 2rem; font-family: system-ui, "Segoe UI", Arial, sans-serif; color: #111; background: #fff; }
-        header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; border-bottom: 3px solid #e10600; padding-bottom: 0.75rem; margin-bottom: 1.5rem; }
-        .brand { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.02em; }
-        .brand span { color: #e10600; }
-        h1 { margin: 0 0 0.25rem; font-size: 1.6rem; }
-        p { margin: 0; color: #444; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-        caption { text-align: left; font-weight: 700; padding: 0 0 0.5rem; }
-        th, td { padding: 0.45rem 0.6rem; text-align: left; border-bottom: 1px solid #ddd; }
-        thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #555; border-bottom: 2px solid #111; }
-        tbody tr:nth-child(even) { background: #f4f4f4; }
-        .num { text-align: right; font-variant-numeric: tabular-nums; }
-        .swatch { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.4rem; vertical-align: middle; }
-        .fastest { font-weight: 700; }
-        footer { margin-top: 1.5rem; font-size: 0.8rem; color: #666; }
-        .hint { margin-bottom: 1rem; padding: 0.6rem 0.8rem; background: #fff4e5; border: 1px solid #f3c27a; border-radius: 6px; }
-        @media print {
-            body { padding: 0; }
-            .hint { display: none; }
-            tbody tr:nth-child(even) { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        }
-    </style>
+    <link rel="stylesheet" href="/css/print.css">
 </head>
 <body>
     <p class="hint">Press Ctrl + P (or Cmd + P on a Mac) to print or save this page as a PDF.</p>
@@ -80,7 +58,7 @@ $start = new DateTimeImmutable($race['scheduled_at']);
                     <th scope="row"><?= $entry['final_pos'] !== null ? $e($entry['final_pos']) : 'DNF' ?></th>
                     <td><?= $e($entry['number']) ?></td>
                     <td><?= $e($entry['rider_name']) ?></td>
-                    <td><span class="swatch" style="background: <?= $e($entry['team_color']) ?>"></span><?= $e($entry['team_name']) ?></td>
+                    <td><svg class="swatch" viewBox="0 0 1 1" aria-hidden="true"><rect width="1" height="1" fill="<?= $e($entry['team_color']) ?>"/></svg><?= $e($entry['team_name']) ?></td>
                     <td class="num"><?= $entry['grid_pos'] !== null ? $e($entry['grid_pos']) : '—' ?></td>
                     <td class="num"><?= $e($entry['laps_done']) ?></td>
                     <td class="num">

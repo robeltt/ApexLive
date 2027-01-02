@@ -1668,3 +1668,217 @@ h2 {
         scroll-behavior: auto !important;
     }
 }
+
+.live-view {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1rem;
+}
+
+.live-view.has-no-map {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.live-map {
+    height: 30rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    isolation: isolate;
+}
+
+.live-map .leaflet-control-attribution {
+    font-size: 0.7rem;
+}
+
+[data-theme="dark"] .live-map .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.85);
+}
+
+.live-track-edge {
+    stroke: #12151c;
+    stroke-width: 11px;
+    stroke-opacity: 1;
+}
+
+.live-track {
+    stroke: #f4f5f8;
+    stroke-width: 6px;
+    stroke-opacity: 1;
+}
+
+.live-start {
+    border: 3px solid #12151c;
+    background: repeating-conic-gradient(#12151c 0 25%, #ffffff 0 50%) 0 0 / 6px 6px;
+}
+
+.live-marker span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: var(--team-color);
+    color: #ffffff;
+    font: 700 11px/1 var(--font-body);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.live-ranking {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    height: 0;
+    min-height: 100%;
+    overflow: auto;
+}
+
+.has-no-map .live-ranking {
+    grid-column: 1;
+    grid-row: auto;
+    height: 30rem;
+    min-height: 0;
+}
+
+.live-ranking .data-table {
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.live-ranking .data-table th,
+.live-ranking .data-table td {
+    padding: 0.35rem 0.6rem;
+}
+
+.live-ranking .data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.live-ranking .rider-number {
+    min-width: 1.8rem;
+    height: 1.8rem;
+    font-size: 0.75rem;
+}
+
+.live-ranking tr.is-followed {
+    background: color-mix(in srgb, #ffd400 18%, transparent);
+}
+
+.live-rider {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.live-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.live-event {
+    height: 2.4rem;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+}
+
+.live-event p {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.35rem 0.8rem;
+    overflow: hidden;
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.live-event p.is-favourite {
+    border-left-color: #ff4f8b;
+}
+
+.live-heart {
+    color: #ff4f8b;
+}
+
+.live-marker.is-favourite span {
+    border-color: #ff4f8b;
+    box-shadow: 0 0 0 3px rgba(255, 79, 139, 0.5);
+}
+
+.live-marker.is-followed {
+    z-index: 1000000 !important;
+}
+
+.live-marker.is-followed span {
+    border-color: #ffd400;
+    box-shadow: 0 0 0 4px rgba(255, 212, 0, 0.55);
+    transform: scale(1.35);
+}
+
+.speed-panel {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.speed-panel h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+}
+
+.speed-facts {
+    display: grid;
+    grid-template-columns: 1.7fr 0.7fr 0.8fr 1.2fr 1fr;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+}
+
+.speed-facts dt {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.speed-facts dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.speed-chart {
+    position: relative;
+    height: 11rem;
+}
+
+@media (max-width: 900px) {
+    .live-view {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .live-map {
+        height: 20rem;
+    }
+
+    .live-ranking {
+        grid-column: 1;
+        grid-row: auto;
+        height: 24rem;
+        min-height: 0;
+    }
+}

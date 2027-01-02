@@ -1,10 +1,11 @@
 const RaceAdmin = {
-    TRACKS: ['Mugello', 'Misano', 'Imola', 'Vallelunga', 'Cremona'],
-
     STATUS_LABELS: { scheduled: 'Scheduled', live: 'Live', finished: 'Finished', cancelled: 'Cancelled' },
     races: [],
     riders: [],
     editing: null,
+    REFRESH_MS: 3000,
+    SLOW_REFRESH_MS: 60000,
+    refreshTimer: null,
     grid: [],
 
     init() {
@@ -43,6 +44,12 @@ const RaceAdmin = {
                 this.openForm(race);
             } else if (action === 'view') {
                 this.viewGrid(race);
+            } else if (action === 'start') {
+                this.start(race, $button);
+            } else if (action === 'abort') {
+                this.abort(race, $button);
+            } else if (action === 'reset') {
+                this.reset(race, $button);
             } else if (action === 'delete') {
                 this.remove(race);
             }
@@ -52,11 +59,11 @@ const RaceAdmin = {
     },
 
     load() {
-        $.when(Api.get('/admin/races'), Api.get('/riders'))
-            .done((racesResponse, ridersResponse) => {
+        $.when(Api.get('/admin/races'), Api.get('/riders'), Api.get('/tracks'))
+            .done((racesResponse, ridersResponse, tracksResponse) => {
                 this.races = racesResponse[0].data;
                 this.riders = ridersResponse[0].data;
-                this.fillTrackList();
+                this.fillTrackList(tracksResponse[0].data);
                 this.renderTable();
             })
             .fail((xhr) => AdminPage.showMessage(this.$message, Api.errorMessage(xhr), true));
@@ -67,20 +74,13 @@ const RaceAdmin = {
     },
 
     storeRace(saved) {
-        const index = this.races.findIndex((race) => race.id === saved.id);
-        if (index === -1) {
-            this.races.push(saved);
-        } else {
-            this.races[index] = saved;
-        }
+        this.races = this.races.filter((race) => race.id !== saved.id).concat([saved]);
         this.races.sort((a, b) => b.scheduled_at.localeCompare(a.scheduled_at));
-        this.fillTrackList();
         this.renderTable();
     },
 
-    fillTrackList() {
-        const tracks = [...new Set([...this.TRACKS, ...this.races.map((race) => race.track)])].sort();
-        $('#track-names').empty().append(tracks.map((track) => $('<option>').val(track)));
+    fillTrackList(tracks) {
+        $('#track').append(tracks.map((track) => $('<option>').val(track.name).text(track.name + ' (' + (track.length / 1000).toFixed(1) + ' km)')));
     },
 
     statusBadge(status) {
@@ -94,6 +94,8 @@ const RaceAdmin = {
         this.$table.empty();
         $('#race-count').text(races.length + ' of ' + this.races.length);
 
+        this.watchRaces();
+
         if (races.length === 0) {
             this.$table.append($('<tr>').append($('<td>').attr('colspan', 7).addClass('muted').text('No races match this filter.')));
             return;
@@ -102,13 +104,22 @@ const RaceAdmin = {
         races.forEach((race) => {
             const $actions = $('<div>').addClass('row-actions');
 
+            if (race.status === 'live') {
+                $actions.append($('<a>').attr('href', '/race?id=' + race.id).addClass('btn btn-small').text('Watch live'));
+            }
             if (race.status === 'scheduled') {
+                $actions.append($('<button>').attr({ type: 'button', 'data-action': 'start' }).addClass('btn btn-small').text('Start now'));
                 $actions.append($('<button>').attr({ type: 'button', 'data-action': 'edit' }).addClass('btn btn-outline btn-small').text('Edit'));
             } else {
                 $actions.append($('<button>').attr({ type: 'button', 'data-action': 'view' }).addClass('btn btn-outline btn-small').text('View grid'));
             }
+            if (race.status === 'live') {
+                $actions.append($('<button>').attr({ type: 'button', 'data-action': 'abort' }).addClass('btn btn-danger btn-small').text('Abort'));
+            }
             if (race.status === 'finished') {
+                $actions.append($('<a>').attr('href', '/race?id=' + race.id).addClass('btn btn-small').text('Results'));
                 $actions.append($('<a>').attr({ href: '/api/admin/races/' + race.id + '/results.csv', download: '' }).addClass('btn btn-outline btn-small').text('Results CSV'));
+                $actions.append($('<button>').attr({ type: 'button', 'data-action': 'reset' }).addClass('btn btn-outline btn-small').text('Reset'));
             }
             if (race.status !== 'live') {
                 $actions.append($('<button>').attr({ type: 'button', 'data-action': 'delete' }).addClass('btn btn-danger btn-small').text('Delete'));
@@ -128,6 +139,43 @@ const RaceAdmin = {
                 )
             );
         });
+    },
+
+    watchRaces() {
+        clearTimeout(this.refreshTimer);
+        const isLive = this.races.some((race) => race.status === 'live');
+        const waits = this.races
+            .filter((race) => race.status === 'scheduled')
+            .map((race) => new Date(race.scheduled_at).getTime() - Date.now())
+            .filter((wait) => wait > -this.SLOW_REFRESH_MS);
+        const wait = isLive ? this.REFRESH_MS : Math.min(this.SLOW_REFRESH_MS, ...waits);
+        this.refreshTimer = setTimeout(() => this.refresh(), Math.max(this.REFRESH_MS, wait));
+    },
+
+    refresh() {
+        const before = this.races;
+        Api.get('/admin/races')
+            .done((response) => {
+                if (this.races !== before) {
+                    this.watchRaces();
+                    return;
+                }
+                this.races = response.data;
+                this.races.forEach((race) => this.announce(race, before.find((old) => old.id === race.id)));
+                this.renderTable();
+            })
+            .fail(() => this.watchRaces());
+    },
+
+    announce(race, old) {
+        if (!old || old.status === race.status) {
+            return;
+        }
+        if (race.status === 'live') {
+            AdminPage.showMessage(this.$message, race.name + ' has started.', false);
+        } else if (race.status === 'finished') {
+            AdminPage.showMessage(this.$message, race.name + ' has finished. The results and points are saved.', false);
+        }
     },
 
     toLocalInput(date) {
@@ -172,6 +220,9 @@ const RaceAdmin = {
         if (race) {
             $('#name').val(race.name);
             $('#track').val(race.track);
+            if ($('#track').val() === null) {
+                $('#track').val('');
+            }
             $('#laps').val(race.laps);
             $('#scheduled_at').val(this.toLocalInput(new Date(race.scheduled_at)));
             this.$gridList.empty().append($('<li>').addClass('muted').text('Loading…'));
@@ -265,9 +316,6 @@ const RaceAdmin = {
 
         if (!errors.name && values.name.length < 3) {
             errors.name = 'Use at least 3 characters.';
-        }
-        if (!errors.track && values.track.length < 2) {
-            errors.track = 'Use at least 2 characters.';
         }
         if (!errors.laps && (!Number.isInteger(laps) || laps < 1 || laps > 50)) {
             errors.laps = 'Must be a whole number from 1 to 50.';
@@ -364,6 +412,41 @@ const RaceAdmin = {
             })
             .fail((xhr) => {
                 $list.empty().append($('<li>').addClass('muted').text(Api.errorMessage(xhr)));
+            });
+    },
+
+    start(race, $button) {
+        if (!window.confirm('Start ' + race.name + ' now? Predictions close as soon as it starts.')) {
+            return;
+        }
+        this.control(race, 'start-now', race.name + ' is live.', $button);
+    },
+
+    abort(race, $button) {
+        if (!window.confirm('Abort ' + race.name + '? Its laps are deleted and it is scheduled again, one hour from now.')) {
+            return;
+        }
+        this.control(race, 'abort', race.name + ' was aborted and is scheduled again, one hour from now.', $button);
+    },
+
+    reset(race, $button) {
+        if (!window.confirm('Reset ' + race.name + '? Its results, laps and points are deleted and it is scheduled again, one hour from now. The grid and the predictions stay.')) {
+            return;
+        }
+        this.control(race, 'reset', race.name + ' was reset and is scheduled again, one hour from now.', $button);
+    },
+
+    control(race, action, message, $button) {
+        $button.prop('disabled', true);
+
+        Api.post('/admin/races/' + race.id + '/' + action, {})
+            .done((response) => {
+                this.storeRace(response.data);
+                AdminPage.showMessage(this.$message, message, false);
+            })
+            .fail((xhr) => {
+                $button.prop('disabled', false);
+                AdminPage.showMessage(this.$message, Api.errorMessage(xhr), true);
             });
     },
 

@@ -12,13 +12,17 @@ use App\Core\Validator;
 use App\Gateway\RiderGateway;
 use App\Gateway\RiderStatsGateway;
 use App\Model\Rider;
+use App\Service\RiderCatalog;
 
 class RiderController extends BaseController
 {
     private const PERSONAL_BEST_ROWS = 15;
 
-    public function __construct(private RiderGateway $riders, private RiderStatsGateway $stats)
-    {
+    public function __construct(
+        private RiderGateway $riders,
+        private RiderStatsGateway $stats,
+        private RiderCatalog $catalog
+    ) {
     }
 
     public function index(Request $request): Response
@@ -35,19 +39,18 @@ class RiderController extends BaseController
             ->length('q', 1, 40)
             ->validate();
 
-        $riders = $this->riders->search(
+        $riders = $this->catalog->search(
             $filters['team'] !== null && $filters['team'] !== '' ? (int) $filters['team'] : null,
             $filters['nationality'] ?: null,
-            $filters['q'] ?: null,
-            true
+            $filters['q'] ?: null
         );
 
-        return $this->ok($riders);
+        return $this->cached($request, $this->ok($riders));
     }
 
     public function show(Request $request): Response
     {
-        return $this->ok($this->existingRider($request));
+        return $this->cached($request, $this->ok($this->existingRider($request)));
     }
 
     public function profile(Request $request): Response
@@ -55,12 +58,12 @@ class RiderController extends BaseController
         $rider = $this->existingRider($request);
         $id = $rider->getId();
 
-        return $this->ok([
+        return $this->cached($request, $this->ok([
             'rider' => $rider,
             'stats' => $this->stats->summary($id),
             'results' => $this->stats->results($id),
             'personal_bests' => $this->stats->personalBests($id, self::PERSONAL_BEST_ROWS),
-        ]);
+        ]));
     }
 
     public function laps(Request $request): Response
@@ -72,7 +75,7 @@ class RiderController extends BaseController
             throw new ValidationException(['race' => 'Choose a race.']);
         }
 
-        return $this->ok($this->stats->lapReport($raceId, $rider->getId()));
+        return $this->cached($request, $this->ok($this->stats->lapReport($raceId, $rider->getId())));
     }
 
     private function existingRider(Request $request): Rider

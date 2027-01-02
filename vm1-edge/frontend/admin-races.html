@@ -121,8 +121,9 @@
                                 <div class="form-row">
                                     <div class="field">
                                         <label for="track">Track</label>
-                                        <input type="text" id="track" name="track" list="track-names" minlength="2" maxlength="60" required autocomplete="off" placeholder="Mugello" aria-describedby="track-error">
-                                        <datalist id="track-names"></datalist>
+                                        <select id="track" name="track" required aria-describedby="track-error">
+                                            <option value="">Choose a track</option>
+                                        </select>
                                         <span class="field-error" id="track-error"></span>
                                     </div>
                                     <div class="field">
@@ -189,7 +190,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            <p>© 2027 ApexLive · Live motorcycle racing.</p>
+            <p>© 2027 ApexLive · Live motorcycle racing</p>
         </div>
     </footer>
 </body>

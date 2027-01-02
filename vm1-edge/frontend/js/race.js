@@ -3,6 +3,7 @@ const RacePage = {
     race: null,
     entries: [],
     timer: null,
+    REFRESH_MS: 3000,
 
     init() {
         const id = Number(new URLSearchParams(window.location.search).get('id'));
@@ -61,7 +62,7 @@ const RacePage = {
             this.tick();
             this.timer = setInterval(() => this.tick(), 1000);
         } else if (race.status === 'live') {
-            $('#race-notice').text('This race is running right now.').prop('hidden', false);
+            $('#race-notice').text('This race is running right now. The results appear here when it finishes.').prop('hidden', false);
         } else if (race.status === 'cancelled') {
             $('#race-notice').text('This race was cancelled.').prop('hidden', false);
         }
@@ -72,8 +73,26 @@ const RacePage = {
             this.renderGrid();
         }
 
+        if (race.status === 'scheduled' || race.status === 'live') {
+            this.watchStatus();
+        }
+
         $('#page-status').prop('hidden', true);
         $('#race-card, #race-details').prop('hidden', false);
+    },
+
+    watchStatus() {
+        setTimeout(() => {
+            Api.get('/races/' + this.race.id)
+                .done((response) => {
+                    if (response.data.race.status === this.race.status) {
+                        this.watchStatus();
+                    } else {
+                        window.location.reload();
+                    }
+                })
+                .fail(() => this.watchStatus());
+        }, this.REFRESH_MS);
     },
 
     tick() {

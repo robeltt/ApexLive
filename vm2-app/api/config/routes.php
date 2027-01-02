@@ -11,11 +11,14 @@ use App\Controller\AdminUserController;
 use App\Controller\AuthController;
 use App\Controller\FavouriteController;
 use App\Controller\HealthController;
+use App\Controller\InternalRaceController;
+use App\Controller\LiveController;
 use App\Controller\PredictionController;
 use App\Controller\RaceController;
 use App\Controller\RiderController;
 use App\Controller\StandingsController;
 use App\Controller\TeamController;
+use App\Controller\TrackController;
 use App\Core\Router;
 
 return function (Router $router): void {
@@ -36,6 +39,9 @@ return function (Router $router): void {
     $router->get('/api/riders/{id}', [RiderController::class, 'show']);
     $router->get('/api/riders/{id}/profile', [RiderController::class, 'profile']);
     $router->get('/api/riders/{id}/laps', [RiderController::class, 'laps']);
+
+    $router->get('/api/tracks', [TrackController::class, 'index']);
+    $router->get('/api/live', [LiveController::class, 'show']);
 
     $router->get('/api/races', [RaceController::class, 'index']);
     $router->get('/api/races/{id}', [RaceController::class, 'show']);
@@ -69,7 +75,12 @@ return function (Router $router): void {
     $router->put('/api/admin/races/{id}', [AdminRaceController::class, 'update']);
     $router->delete('/api/admin/races/{id}', [AdminRaceController::class, 'delete']);
     $router->put('/api/admin/races/{id}/entries', [AdminRaceController::class, 'saveEntries']);
+    $router->post('/api/admin/races/{id}/start-now', [AdminRaceController::class, 'startNow']);
+    $router->post('/api/admin/races/{id}/abort', [AdminRaceController::class, 'abort']);
+    $router->post('/api/admin/races/{id}/reset', [AdminRaceController::class, 'reset']);
     $router->get('/api/admin/races/{id}/results.csv', [AdminRaceController::class, 'exportResults']);
+
+    $router->post('/api/internal/races/{id}/finalize', [InternalRaceController::class, 'finalize']);
 
     $router->get('/api/admin/users', [AdminUserController::class, 'index']);
     $router->patch('/api/admin/users/{id}', [AdminUserController::class, 'update']);

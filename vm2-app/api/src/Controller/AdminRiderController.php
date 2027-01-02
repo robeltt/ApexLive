@@ -15,6 +15,7 @@ use App\Gateway\TeamGateway;
 use App\Model\Rider;
 use App\Model\Team;
 use App\Service\AuthService;
+use App\Service\RiderCatalog;
 use App\Service\RiderPhotoService;
 use App\Service\StandingsService;
 use PDOException;
@@ -27,7 +28,8 @@ class AdminRiderController extends AdminController
         private RiderGateway $riders,
         private TeamGateway $teams,
         private RiderPhotoService $photos,
-        private StandingsService $standings
+        private StandingsService $standings,
+        private RiderCatalog $catalog
     ) {
         parent::__construct($auth);
     }
@@ -51,6 +53,7 @@ class AdminRiderController extends AdminController
         }
 
         $this->standings->clear();
+        $this->catalog->clear();
 
         return $this->ok($this->riders->findById($id), 201);
     }
@@ -68,6 +71,7 @@ class AdminRiderController extends AdminController
         }
 
         $this->standings->clear();
+        $this->catalog->clear();
 
         return $this->ok($this->riders->findById($id));
     }
@@ -79,6 +83,7 @@ class AdminRiderController extends AdminController
 
         $path = $this->photos->store($request->file('photo'), $request->contentLength());
         $this->riders->updatePhoto($rider->getId(), $path);
+        $this->catalog->clear();
         $this->photos->remove($rider->getPhotoPath());
 
         return $this->ok($this->riders->findById($rider->getId()));
@@ -90,6 +95,7 @@ class AdminRiderController extends AdminController
         $rider = $this->existingRider($request);
 
         $this->riders->updatePhoto($rider->getId(), null);
+        $this->catalog->clear();
         $this->photos->remove($rider->getPhotoPath());
 
         return $this->ok($this->riders->findById($rider->getId()));
@@ -112,6 +118,7 @@ class AdminRiderController extends AdminController
         }
         $this->photos->remove($rider->getPhotoPath());
         $this->standings->clear();
+        $this->catalog->clear();
 
         return Response::noContent();
     }

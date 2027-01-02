@@ -5,13 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Race details on ApexLive: starting grid, results and points.">
     <title>Race · ApexLive</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
     <link rel="stylesheet" href="/css/style.css">
     <script src="/js/theme.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.5/dist/chart.umd.min.js" integrity="sha384-pBvBzjuqb6nkkAZkjJxkYdke6VqneQK4vK3Vw67T+sQDSqbNjVoCteQoXOSHr2Kp" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js" integrity="sha384-gf4djWDygxMaQPbjYqXMQ5debULwSwvKASjpxbwePfeJXOWp/h4naSWT4LEX5FwM" crossorigin="anonymous" defer></script>
     <script src="/js/api.js" defer></script>
     <script src="/js/layout.js" defer></script>
     <script src="/js/validation.js" defer></script>
     <script src="/js/prediction.js" defer></script>
+    <script src="/js/speed.js" defer></script>
+    <script src="/js/live.js" defer></script>
     <script src="/js/race.js" defer></script>
 </head>
 <body>
@@ -72,6 +78,46 @@
 
         <section class="section" id="race-details" hidden>
             <div class="container">
+                <section class="content-block" id="live-block" aria-labelledby="live-title" hidden>
+                    <div class="block-header">
+                        <h2 id="live-title">Live race</h2>
+                        <div class="live-facts">
+                            <strong id="live-lap"></strong>
+                            <span class="badge" id="live-state" role="status" hidden></span>
+                        </div>
+                    </div>
+                    <p class="status-message" id="live-note" hidden></p>
+                    <div class="live-event"><p id="live-event" hidden></p></div>
+                    <div class="live-view" id="live-view" hidden>
+                        <div class="live-map" id="live-map" role="region" aria-label="Map of the track with the riders"></div>
+                        <section class="speed-panel" id="speed-panel" aria-labelledby="speed-title" hidden>
+                            <h3 id="speed-title">Speed · <span id="speed-rider"></span></h3>
+                            <dl class="speed-facts">
+                                <div><dt>Speed</dt><dd id="speed-now">—</dd></div>
+                                <div><dt>Gear</dt><dd id="speed-gear">—</dd></div>
+                                <div><dt>Lean</dt><dd id="speed-lean">—</dd></div>
+                                <div><dt>Throttle</dt><dd id="speed-throttle">—</dd></div>
+                                <div><dt>Brake</dt><dd id="speed-brake">—</dd></div>
+                            </dl>
+                            <div class="speed-chart"><canvas id="speed-chart" role="img"></canvas></div>
+                        </section>
+                        <div class="table-wrap live-ranking" tabindex="0" role="region" aria-label="Live ranking">
+                            <table class="data-table">
+                                <caption class="skip-text">Live ranking. Choose a rider to highlight them on the map and see their speed.</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Pos</th>
+                                        <th scope="col">Rider</th>
+                                        <th scope="col">Gap</th>
+                                        <th scope="col">Last lap</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="live-rows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
                 <section class="content-block" id="prediction-block" aria-labelledby="prediction-title" hidden>
                     <div class="block-header">
                         <h2 id="prediction-title">Your podium prediction</h2>

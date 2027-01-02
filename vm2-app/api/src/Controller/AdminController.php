@@ -23,9 +23,21 @@ abstract class AdminController extends BaseController
         $user = $this->auth->requireRole(...$roles);
         if ($request->method() !== 'GET') {
             $this->auth->verifyCsrf($request);
+            $this->logAction($user, $request);
         }
 
         return $user;
+    }
+
+    private function logAction(User $user, Request $request): void
+    {
+        error_log('Admin action: ' . json_encode([
+            'user_id' => $user->getId(),
+            'username' => $user->getUsername(),
+            'role' => $user->getRole(),
+            'action' => $request->method() . ' ' . $request->path(),
+            'ip' => $request->clientIp(),
+        ], JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE));
     }
 
     protected function adminOnly(Request $request): User

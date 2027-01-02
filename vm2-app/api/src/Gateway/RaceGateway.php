@@ -150,6 +150,123 @@ class RaceGateway extends TableDataGateway
         }
     }
 
+    public function findLive(): ?Race
+    {
+        return $this->findByStatus(Race::STATUS_LIVE)[0] ?? null;
+    }
+
+    public function findDue(int $minRiders): ?Race
+    {
+        $races = $this->findBy(
+            'ra.status = \'scheduled\' AND ra.scheduled_at <= UTC_TIMESTAMP()
+             AND (SELECT COUNT(*) FROM race_entries g WHERE g.race_id = ra.id AND g.grid_pos IS NOT NULL) >= :min_riders',
+            [':min_riders' => $minRiders]
+        );
+
+        return $races === [] ? null : $races[count($races) - 1];
+    }
+
+    public function lockAll(): void
+    {
+        $this->db->fetchAll('SELECT id FROM races ORDER BY id FOR UPDATE');
+    }
+
+    public function startingGrid(int $raceId): array
+    {
+        $rows = $this->db->fetchAll(
+            'SELECT r.id, r.number, CONCAT(r.first_name, \' \', r.last_name) AS name, r.base_pace, e.grid_pos
+             FROM race_entries e
+             INNER JOIN riders r ON r.id = e.rider_id
+             WHERE e.race_id = :race_id AND e.grid_pos IS NOT NULL
+             ORDER BY e.grid_pos',
+            [':race_id' => $raceId]
+        );
+
+        return array_map(fn (array $row): array => [
+            'id' => (int) $row['id'],
+            'number' => (int) $row['number'],
+            'name' => $row['name'],
+            'pace' => (float) $row['base_pace'],
+            'grid_pos' => (int) $row['grid_pos'],
+        ], $rows);
+    }
+
+    public function markLive(int $raceId): void
+    {
+        $this->db->execute(
+            'UPDATE races
+             SET status = \'live\', scheduled_at = LEAST(scheduled_at, UTC_TIMESTAMP()), started_at = UTC_TIMESTAMP(), finished_at = NULL
+             WHERE id = :id',
+            [':id' => $raceId]
+        );
+    }
+
+    public function reschedule(int $raceId, string $scheduledAt): void
+    {
+        $this->db->execute(
+            'UPDATE races
+             SET status = \'scheduled\', scheduled_at = :scheduled_at, started_at = NULL, finished_at = NULL
+             WHERE id = :id',
+            [':scheduled_at' => $scheduledAt, ':id' => $raceId]
+        );
+    }
+
+    public function finishingOrder(int $raceId): array
+    {
+        $rows = $this->db->fetchAll(
+            'SELECT lb.rider_id, lb.laps_done, lb.total_time
+             FROM v_race_leaderboard lb
+             INNER JOIN race_entries e ON e.race_id = lb.race_id AND e.rider_id = lb.rider_id
+             WHERE lb.race_id = :race_id
+             ORDER BY lb.laps_done DESC, lb.total_time, e.grid_pos',
+            [':race_id' => $raceId]
+        );
+
+        return array_map(fn (array $row): array => [
+            'rider_id' => (int) $row['rider_id'],
+            'laps_done' => (int) $row['laps_done'],
+            'total_time' => $row['total_time'],
+        ], $rows);
+    }
+
+    public function saveResult(int $raceId, int $riderId, ?int $finalPos, ?string $totalTime, int $points): void
+    {
+        $this->db->execute(
+            'UPDATE race_entries SET final_pos = :final_pos, total_time = :total_time, points = :points
+             WHERE race_id = :race_id AND rider_id = :rider_id',
+            [
+                ':final_pos' => $finalPos,
+                ':total_time' => $totalTime,
+                ':points' => $points,
+                ':race_id' => $raceId,
+                ':rider_id' => $riderId,
+            ]
+        );
+    }
+
+    public function clearResults(int $raceId): void
+    {
+        $this->db->execute(
+            'UPDATE race_entries SET final_pos = NULL, total_time = NULL, points = 0 WHERE race_id = :race_id',
+            [':race_id' => $raceId]
+        );
+    }
+
+    public function markFinished(int $raceId): void
+    {
+        $this->db->execute(
+            'UPDATE races SET status = \'finished\', finished_at = UTC_TIMESTAMP() WHERE id = :id',
+            [':id' => $raceId]
+        );
+    }
+
+    public function deleteRaceData(int $raceId): void
+    {
+        foreach (['laps', 'personal_best_log', 'race_events'] as $table) {
+            $this->db->execute("DELETE FROM $table WHERE race_id = :race_id", [':race_id' => $raceId]);
+        }
+    }
+
     public function activeRiderIds(): array
     {
         $rows = $this->db->fetchAll('SELECT id FROM riders WHERE is_active = TRUE');
