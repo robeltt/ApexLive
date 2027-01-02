@@ -4,7 +4,7 @@ const RegisterPage = {
 
         Api.loadSession().done(() => {
             if (Api.user) {
-                window.location.replace('/');
+                window.location.replace('/dashboard');
             }
         });
 
@@ -37,9 +37,9 @@ const RegisterPage = {
                 password: values.password
             })
                 .done(() => {
-                    Form.showMessage($form, 'Account created! Taking you to the home page…', 'success');
+                    Form.showMessage($form, 'Account created! Taking you to your dashboard…', 'success');
                     setTimeout(() => {
-                        window.location.href = '/';
+                        window.location.href = '/dashboard';
                     }, 1200);
                 })
                 .fail((xhr) => {

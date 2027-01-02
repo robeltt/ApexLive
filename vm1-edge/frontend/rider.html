@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Rider profile on ApexLive: season points, results, personal bests and lap times.">
+    <title>Rider · ApexLive</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.5/dist/chart.umd.min.js" integrity="sha384-pBvBzjuqb6nkkAZkjJxkYdke6VqneQK4vK3Vw67T+sQDSqbNjVoCteQoXOSHr2Kp" crossorigin="anonymous" defer></script>
+    <script src="/js/rider.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/riders" aria-current="page">Riders</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-intro">
+            <div class="container">
+                <a class="back-link" href="/riders">← All riders</a>
+                <p class="status-message" id="page-status">Loading rider…</p>
+
+                <article class="rider-hero vcard" id="rider-card" hidden>
+                    <div class="rider-photo" id="rider-photo"></div>
+                    <div>
+                        <p class="eyebrow"><span class="rider-number" id="rider-number"></span> <span class="org" id="rider-team"></span></p>
+                        <h1 class="fn n"><span class="given-name" id="rider-first"></span> <span class="family-name" id="rider-last"></span></h1>
+                        <dl class="rider-facts">
+                            <div>
+                                <dt>Nationality</dt>
+                                <dd class="adr"><span class="country-name" id="rider-nation"></span></dd>
+                            </div>
+                            <div>
+                                <dt>Born</dt>
+                                <dd><time class="bday" id="rider-born"></time></dd>
+                            </div>
+                            <div>
+                                <dt>Bike</dt>
+                                <dd id="rider-maker"></dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <button type="button" class="fav-button" id="fav-button" aria-pressed="false">♡</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="rider-details" hidden>
+            <div class="container">
+                <p class="form-message" id="page-message" role="status" hidden></p>
+
+                <h2 class="skip-text">Season statistics</h2>
+                <ul class="stat-tiles">
+                    <li><span>Championship</span><strong id="stat-position">—</strong></li>
+                    <li><span>Points</span><strong id="stat-points">0</strong></li>
+                    <li><span>Races</span><strong id="stat-races">0</strong></li>
+                    <li><span>Wins</span><strong id="stat-wins">0</strong></li>
+                    <li><span>Podiums</span><strong id="stat-podiums">0</strong></li>
+                    <li><span>Best lap</span><strong id="stat-best">—</strong></li>
+                </ul>
+
+                <section class="content-block" aria-labelledby="laps-title">
+                    <h2 id="laps-title">Lap times</h2>
+                    <p class="status-message" id="laps-empty" hidden>Lap times appear here after this rider's first finished race.</p>
+                    <div id="laps-content" hidden>
+                        <div class="toolbar">
+                            <div class="field">
+                                <label for="lap-race">Race</label>
+                                <select id="lap-race"></select>
+                            </div>
+                        </div>
+                        <div class="chart-box">
+                            <canvas id="lap-chart" role="img" aria-label="Line chart of lap times. The same data is in the table below."></canvas>
+                        </div>
+                        <details class="table-toggle">
+                            <summary>Show lap times as a table</summary>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <caption id="lap-caption">Lap times</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Lap</th>
+                                            <th scope="col">Time</th>
+                                            <th scope="col">Sector 1</th>
+                                            <th scope="col">Sector 2</th>
+                                            <th scope="col">Sector 3</th>
+                                            <th scope="col">Gap to best</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="lap-rows"></tbody>
+                                </table>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <section class="content-block" aria-labelledby="results-title">
+                    <h2 id="results-title">Race results</h2>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <caption class="skip-text">Finished races of this rider, newest first</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Race</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Grid</th>
+                                    <th scope="col">Finish</th>
+                                    <th scope="col">Points</th>
+                                    <th scope="col">Best lap</th>
+                                </tr>
+                            </thead>
+                            <tbody id="result-rows"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="content-block" aria-labelledby="pb-title">
+                    <h2 id="pb-title">Personal bests</h2>
+                    <p class="muted">Every time the rider beats their own best lap in a race, the database logs it automatically.</p>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <caption class="skip-text">Personal best laps, newest first</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Race</th>
+                                    <th scope="col">Lap</th>
+                                    <th scope="col">Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pb-rows"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2027 ApexLive · Live motorcycle racing</p>
+        </div>
+    </footer>
+</body>
+</html>

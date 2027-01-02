@@ -63,7 +63,7 @@ const LoginPage = {
         if (user.role === 'steward') {
             return '/admin-races';
         }
-        return '/';
+        return '/dashboard';
     },
 
     showCaptcha() {

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The ApexLive race calendar with live races, upcoming races and results.">
+    <title>Races · ApexLive</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/races.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/riders">Riders</a></li>
+                    <li><a href="/races">Races</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-intro" aria-labelledby="page-title">
+            <div class="container">
+                <h1 id="page-title">Races</h1>
+                <p>The season calendar: what is live now, what is coming up and every result so far.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <p class="form-message" id="page-message" role="status" hidden></p>
+
+                <section class="content-block" id="live-block" aria-labelledby="live-title" hidden>
+                    <h2 id="live-title"><span class="live-dot" aria-hidden="true"></span> Live now</h2>
+                    <ol class="race-list" id="live-list"></ol>
+                </section>
+
+                <section class="content-block" aria-labelledby="upcoming-title">
+                    <h2 id="upcoming-title">Upcoming</h2>
+                    <ol class="race-list" id="upcoming-list">
+                        <li class="status-message">Loading races…</li>
+                    </ol>
+                </section>
+
+                <section class="content-block" aria-labelledby="results-title">
+                    <h2 id="results-title">Results</h2>
+                    <ol class="race-list" id="results-list"></ol>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2027 ApexLive · Live motorcycle racing</p>
+        </div>
+    </footer>
+</body>
+</html>

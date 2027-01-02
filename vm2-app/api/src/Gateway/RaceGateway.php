@@ -69,6 +69,69 @@ class RaceGateway extends TableDataGateway
         );
     }
 
+    public function findByStatus(?string $status): array
+    {
+        if ($status === null) {
+            return $this->findAll();
+        }
+
+        return $this->findBy('ra.status = :status', [':status' => $status]);
+    }
+
+    public function winners(): array
+    {
+        $rows = $this->db->fetchAll(
+            'SELECT e.race_id, r.id AS rider_id, r.number, CONCAT(r.first_name, \' \', r.last_name) AS rider_name, t.color AS team_color
+             FROM race_entries e
+             INNER JOIN riders r ON r.id = e.rider_id
+             INNER JOIN teams t ON t.id = r.team_id
+             WHERE e.final_pos = 1'
+        );
+
+        $winners = [];
+        foreach ($rows as $row) {
+            $winners[(int) $row['race_id']] = [
+                'rider_id' => (int) $row['rider_id'],
+                'number' => (int) $row['number'],
+                'rider_name' => $row['rider_name'],
+                'team_color' => $row['team_color'],
+            ];
+        }
+
+        return $winners;
+    }
+
+    public function classification(int $raceId): array
+    {
+        $rows = $this->db->fetchAll(
+            'SELECT e.rider_id, e.grid_pos, e.final_pos, e.total_time, e.points,
+                    r.number, CONCAT(r.first_name, \' \', r.last_name) AS rider_name,
+                    t.name AS team_name, t.color AS team_color,
+                    lb.laps_done, lb.best_lap
+             FROM race_entries e
+             INNER JOIN riders r ON r.id = e.rider_id
+             INNER JOIN teams t ON t.id = r.team_id
+             LEFT JOIN v_race_leaderboard lb ON lb.race_id = e.race_id AND lb.rider_id = e.rider_id
+             WHERE e.race_id = :race_id
+             ORDER BY e.final_pos IS NULL, e.final_pos, e.grid_pos IS NULL, e.grid_pos, r.number',
+            [':race_id' => $raceId]
+        );
+
+        return array_map(fn (array $row): array => [
+            'rider_id' => (int) $row['rider_id'],
+            'number' => (int) $row['number'],
+            'rider_name' => $row['rider_name'],
+            'team_name' => $row['team_name'],
+            'team_color' => $row['team_color'],
+            'grid_pos' => $row['grid_pos'] !== null ? (int) $row['grid_pos'] : null,
+            'final_pos' => $row['final_pos'] !== null ? (int) $row['final_pos'] : null,
+            'total_time' => $row['total_time'] !== null ? (float) $row['total_time'] : null,
+            'points' => (int) $row['points'],
+            'laps_done' => (int) ($row['laps_done'] ?? 0),
+            'best_lap' => $row['best_lap'] !== null ? (float) $row['best_lap'] : null,
+        ], $rows);
+    }
+
     public function replaceEntries(int $raceId, array $entries): void
     {
         $this->db->beginTransaction();

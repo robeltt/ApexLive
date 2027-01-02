@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Race details on ApexLive: starting grid, results and points.">
+    <title>Race · ApexLive</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/validation.js" defer></script>
+    <script src="/js/prediction.js" defer></script>
+    <script src="/js/race.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/riders">Riders</a></li>
+                    <li><a href="/races">Races</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-intro">
+            <div class="container">
+                <a class="back-link" href="/races">← All races</a>
+                <p class="status-message" id="page-status">Loading race…</p>
+
+                <article class="race-hero" id="race-card" hidden>
+                    <p class="eyebrow"><span id="race-status"></span> <time id="race-date"></time></p>
+                    <h1 id="race-name"></h1>
+                    <dl class="rider-facts">
+                        <div>
+                            <dt>Track</dt>
+                            <dd id="race-track"></dd>
+                        </div>
+                        <div>
+                            <dt>Laps</dt>
+                            <dd id="race-laps"></dd>
+                        </div>
+                        <div>
+                            <dt>Riders</dt>
+                            <dd id="race-riders"></dd>
+                        </div>
+                        <div id="countdown-box" hidden>
+                            <dt>Starts in</dt>
+                            <dd id="race-countdown"></dd>
+                        </div>
+                    </dl>
+                    <p class="race-notice" id="race-notice" hidden></p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="race-details" hidden>
+            <div class="container">
+                <section class="content-block" id="prediction-block" aria-labelledby="prediction-title" hidden>
+                    <div class="block-header">
+                        <h2 id="prediction-title">Your podium prediction</h2>
+                        <span class="badge" id="prediction-badge" hidden></span>
+                    </div>
+                    <p class="status-message" id="prediction-note" hidden></p>
+
+                    <form id="prediction-form" class="form prediction-form" novalidate hidden>
+                        <p class="form-message" role="status" hidden></p>
+                        <div class="prediction-fields">
+                            <div class="field">
+                                <label for="p1_rider_id">1st place</label>
+                                <select id="p1_rider_id" name="p1_rider_id" required aria-describedby="p1_rider_id-error"></select>
+                                <span class="field-error" id="p1_rider_id-error"></span>
+                            </div>
+                            <div class="field">
+                                <label for="p2_rider_id">2nd place</label>
+                                <select id="p2_rider_id" name="p2_rider_id" required aria-describedby="p2_rider_id-error"></select>
+                                <span class="field-error" id="p2_rider_id-error"></span>
+                            </div>
+                            <div class="field">
+                                <label for="p3_rider_id">3rd place</label>
+                                <select id="p3_rider_id" name="p3_rider_id" required aria-describedby="p3_rider_id-error"></select>
+                                <span class="field-error" id="p3_rider_id-error"></span>
+                            </div>
+                        </div>
+                        <p class="field-hint">10 points for each rider in the exact place, 4 for a podium rider in another place, and 5 extra if all three are exact. You can change your picks until the race starts.</p>
+                        <button type="submit" class="btn" id="prediction-save">Save prediction</button>
+                    </form>
+
+                    <ol class="pick-list" id="prediction-picks" hidden></ol>
+                </section>
+
+                <section class="content-block" id="results-block" aria-labelledby="classification-title" hidden>
+                    <div class="block-header">
+                        <h2 id="classification-title">Classification</h2>
+                        <a class="btn btn-outline btn-small" id="print-link" target="_blank" rel="noopener">Print results</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <caption class="skip-text">Final classification</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Pos</th>
+                                    <th scope="col">Rider</th>
+                                    <th scope="col">Team</th>
+                                    <th scope="col">Grid</th>
+                                    <th scope="col">Time / gap</th>
+                                    <th scope="col">Best lap</th>
+                                    <th scope="col">Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="result-rows"></tbody>
+                        </table>
+                    </div>
+                    <p class="muted table-note" id="fastest-note"></p>
+                </section>
+
+                <section class="content-block" id="grid-block" aria-labelledby="grid-title" hidden>
+                    <h2 id="grid-title">Starting grid</h2>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <caption class="skip-text">Starting grid</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Grid</th>
+                                    <th scope="col">Rider</th>
+                                    <th scope="col">Team</th>
+                                </tr>
+                            </thead>
+                            <tbody id="grid-rows"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2027 ApexLive · Live motorcycle racing</p>
+        </div>
+    </footer>
+</body>
+</html>

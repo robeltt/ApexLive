@@ -46,7 +46,7 @@ const Form = {
         this.clearErrors($form);
         $.each(errors, function (name, message) {
             $form.find('[name="' + name + '"]').attr('aria-invalid', 'true');
-            $form.find('#' + name + '-error').text(message);
+            $form.find('#' + name + '-error, [data-error="' + name + '"]').text(message);
         });
         $form.find('[aria-invalid="true"]').first().trigger('focus');
     },

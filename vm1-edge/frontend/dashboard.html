@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Your ApexLive dashboard: next race, your predictions and your favourite riders.">
+    <title>Dashboard · ApexLive</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/dashboard.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li data-user hidden><a href="/dashboard">Dashboard</a></li>
+                    <li><a href="/riders">Riders</a></li>
+                    <li><a href="/races">Races</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-intro" aria-labelledby="page-title">
+            <div class="container">
+                <h1 id="page-title">Dashboard</h1>
+                <p id="greeting">Loading your dashboard…</p>
+            </div>
+        </section>
+
+        <section class="section" id="dashboard" aria-label="Your dashboard" hidden>
+            <div class="container">
+                <p class="form-message" id="page-message" role="status" hidden></p>
+
+                <article class="race-hero next-race" id="next-race" aria-labelledby="next-name" hidden>
+                    <div>
+                        <p class="eyebrow"><span class="badge" id="next-label"></span> <time id="next-date"></time></p>
+                        <h2 id="next-name"></h2>
+                        <p class="muted" id="next-track"></p>
+                    </div>
+                    <div class="next-side">
+                        <p class="countdown" id="next-countdown"></p>
+                        <a class="btn" id="next-link"></a>
+                    </div>
+                </article>
+
+                <ul class="stat-tiles">
+                    <li><span>Prediction points</span><strong id="stat-points">0</strong></li>
+                    <li><span>Predictions made</span><strong id="stat-predictions">0</strong></li>
+                    <li><span>Favourite riders</span><strong id="stat-favourites">0</strong></li>
+                    <li><span>Upcoming races</span><strong id="stat-upcoming">0</strong></li>
+                </ul>
+
+                <section class="content-block" aria-labelledby="upcoming-title">
+                    <div class="block-header">
+                        <h2 id="upcoming-title">Upcoming races</h2>
+                        <a class="btn btn-outline btn-small" href="/races">All races</a>
+                    </div>
+                    <ol class="race-list" id="upcoming-list"></ol>
+                </section>
+
+                <section class="content-block" aria-labelledby="favourites-title">
+                    <div class="block-header">
+                        <h2 id="favourites-title">Favourite riders</h2>
+                        <a class="btn btn-outline btn-small" href="/riders">All riders</a>
+                    </div>
+                    <ul class="favourite-list" id="favourite-list"></ul>
+                </section>
+
+                <section class="content-block" aria-labelledby="predictions-title">
+                    <h2 id="predictions-title">My predictions</h2>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <caption class="skip-text">My podium predictions</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Race</th>
+                                    <th scope="col">1st</th>
+                                    <th scope="col">2nd</th>
+                                    <th scope="col">3rd</th>
+                                    <th scope="col">Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="prediction-rows"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="content-block" aria-labelledby="results-title">
+                    <h2 id="results-title">Latest results</h2>
+                    <ol class="race-list" id="results-list"></ol>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2027 ApexLive · Live motorcycle racing</p>
+        </div>
+    </footer>
+</body>
+</html>

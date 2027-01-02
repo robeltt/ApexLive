@@ -63,6 +63,11 @@ class UserGateway extends TableDataGateway
         );
     }
 
+    public function updateEmail(int $id, string $email): void
+    {
+        $this->db->execute('UPDATE users SET email = :email WHERE id = :id', [':email' => $email, ':id' => $id]);
+    }
+
     public function updateRole(int $id, string $role): void
     {
         $this->db->execute('UPDATE users SET role = :role WHERE id = :id', [':role' => $role, ':id' => $id]);

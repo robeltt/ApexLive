@@ -110,6 +110,7 @@ class AuthService
 
         if (password_needs_rehash($user->getPasswordHash(), PASSWORD_DEFAULT)) {
             $this->users->updatePasswordHash($user->getId(), password_hash($password, PASSWORD_DEFAULT));
+            $user = $this->users->findById($user->getId());
         }
 
         $this->startUserSession($user);
@@ -143,13 +144,27 @@ class AuthService
         if ($user === null) {
             return null;
         }
-        if (!$user->isActive()) {
+        if (!$user->isActive() || !$this->sessionMatches($user)) {
             $this->logout();
 
             return null;
         }
 
         return $this->user = $user;
+    }
+
+    public function endOtherSessions(int $userId): User
+    {
+        $remembered = $this->session->cookie(self::REMEMBER_COOKIE) !== null;
+        $this->tokens->deleteForUser($userId);
+
+        $user = $this->users->findById($userId);
+        $this->startUserSession($user);
+        if ($remembered) {
+            $this->issueRememberToken($userId);
+        }
+
+        return $user;
     }
 
     public function requireUser(): User
@@ -203,8 +218,21 @@ class AuthService
         $this->session->regenerate();
         $this->session->set('uid', $user->getId());
         $this->session->set('role', $user->getRole());
+        $this->session->set('fingerprint', $this->fingerprint($user));
         $this->session->newCsrfToken();
         $this->user = $user;
+    }
+
+    private function sessionMatches(User $user): bool
+    {
+        $saved = $this->session->get('fingerprint');
+
+        return is_string($saved) && hash_equals($saved, $this->fingerprint($user));
+    }
+
+    private function fingerprint(User $user): string
+    {
+        return hash('sha256', $user->getPasswordHash());
     }
 
     private function issueRememberToken(int $userId): void

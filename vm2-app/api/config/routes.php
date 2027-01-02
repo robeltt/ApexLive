@@ -2,14 +2,19 @@
 
 declare(strict_types=1);
 
+use App\Controller\AccountController;
 use App\Controller\AdminDashboardController;
 use App\Controller\AdminRaceController;
 use App\Controller\AdminRiderController;
 use App\Controller\AdminTeamController;
 use App\Controller\AdminUserController;
 use App\Controller\AuthController;
+use App\Controller\FavouriteController;
 use App\Controller\HealthController;
+use App\Controller\PredictionController;
+use App\Controller\RaceController;
 use App\Controller\RiderController;
+use App\Controller\StandingsController;
 use App\Controller\TeamController;
 use App\Core\Router;
 
@@ -21,12 +26,29 @@ return function (Router $router): void {
     $router->post('/api/auth/register', [AuthController::class, 'register']);
     $router->post('/api/auth/login', [AuthController::class, 'login']);
     $router->post('/api/auth/logout', [AuthController::class, 'logout']);
+    $router->put('/api/auth/email', [AccountController::class, 'changeEmail']);
+    $router->put('/api/auth/password', [AccountController::class, 'changePassword']);
 
     $router->get('/api/teams', [TeamController::class, 'index']);
     $router->get('/api/teams/{id}', [TeamController::class, 'show']);
 
     $router->get('/api/riders', [RiderController::class, 'index']);
     $router->get('/api/riders/{id}', [RiderController::class, 'show']);
+    $router->get('/api/riders/{id}/profile', [RiderController::class, 'profile']);
+    $router->get('/api/riders/{id}/laps', [RiderController::class, 'laps']);
+
+    $router->get('/api/races', [RaceController::class, 'index']);
+    $router->get('/api/races/{id}', [RaceController::class, 'show']);
+    $router->get('/api/races/{id}/results/print', [RaceController::class, 'printResults']);
+    $router->put('/api/races/{id}/prediction', [PredictionController::class, 'save']);
+
+    $router->get('/api/standings/riders', [StandingsController::class, 'riders']);
+    $router->get('/api/standings/predictors', [StandingsController::class, 'predictors']);
+
+    $router->get('/api/me/favourites', [FavouriteController::class, 'index']);
+    $router->post('/api/me/favourites', [FavouriteController::class, 'add']);
+    $router->delete('/api/me/favourites/{rider_id}', [FavouriteController::class, 'remove']);
+    $router->get('/api/me/predictions', [PredictionController::class, 'index']);
 
     $router->get('/api/admin/stats', [AdminDashboardController::class, 'stats']);
 

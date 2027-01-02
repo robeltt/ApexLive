@@ -44,8 +44,36 @@
                     <p class="welcome" id="welcome" hidden></p>
                     <div class="hero-actions" data-guest>
                         <a class="btn" href="/register">Create a free account</a>
-                        <a class="btn btn-outline" href="/login">Log in</a>
+                        <a class="btn btn-outline" href="/races">See the races</a>
                     </div>
+                    <div class="hero-actions" data-user hidden>
+                        <a class="btn" href="/dashboard">Open my dashboard</a>
+                        <a class="btn btn-outline" href="/races">See the races</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section home-season" id="season" aria-label="This season" hidden>
+            <div class="container">
+                <article class="race-hero next-race" id="next-race" aria-labelledby="next-name" hidden>
+                    <div>
+                        <p class="eyebrow"><span class="badge" id="next-label"></span> <time id="next-date"></time></p>
+                        <h2 id="next-name"></h2>
+                        <p class="muted" id="next-track"></p>
+                    </div>
+                    <div class="next-side">
+                        <p class="countdown" id="next-countdown"></p>
+                        <a class="btn" id="next-link"></a>
+                    </div>
+                </article>
+
+                <div id="leaders" hidden>
+                    <div class="block-header">
+                        <h2>Championship leaders</h2>
+                        <a class="btn btn-outline btn-small" href="/standings">Full standings</a>
+                    </div>
+                    <ol class="leader-list" id="leader-list"></ol>
                 </div>
             </div>
         </section>
@@ -58,17 +86,17 @@
                 <ul class="features">
                     <li class="feature">
                         <span class="feature-icon" aria-hidden="true">⏱</span>
-                        <h3>Live timing</h3>
+                        <h3><a href="/races">Live timing</a></h3>
                         <p>Positions, gaps and lap times update the moment a rider crosses the line.</p>
                     </li>
                     <li class="feature">
                         <span class="feature-icon" aria-hidden="true">🏆</span>
-                        <h3>Predict the podium</h3>
+                        <h3><a href="/races">Predict the podium</a></h3>
                         <p>Pick the top three before each race and climb the predictor leaderboard.</p>
                     </li>
                     <li class="feature">
                         <span class="feature-icon" aria-hidden="true">★</span>
-                        <h3>Follow your riders</h3>
+                        <h3><a href="/riders">Follow your riders</a></h3>
                         <p>Save your favourite riders and see their personal bests and race reports.</p>
                     </li>
                 </ul>
@@ -79,7 +107,7 @@
             <div class="container">
                 <div class="section-header">
                     <h2 id="teams-title">Teams on the grid</h2>
-                    <p>Six teams, twelve riders, one championship.</p>
+                    <p id="teams-summary"></p>
                 </div>
                 <div class="team-grid" id="team-grid" aria-live="polite">
                     <p class="status-message">Loading teams…</p>
@@ -90,7 +118,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            <p>ApexLive · A Web Programming course project · All teams and riders are fictional.</p>
+            <p>© 2027 ApexLive · Live motorcycle racing</p>
         </div>
     </footer>
 </body>

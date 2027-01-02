@@ -7,12 +7,17 @@ namespace App\Controller;
 use App\Core\NotFoundException;
 use App\Core\Request;
 use App\Core\Response;
+use App\Core\ValidationException;
 use App\Core\Validator;
 use App\Gateway\RiderGateway;
+use App\Gateway\RiderStatsGateway;
+use App\Model\Rider;
 
 class RiderController extends BaseController
 {
-    public function __construct(private RiderGateway $riders)
+    private const PERSONAL_BEST_ROWS = 15;
+
+    public function __construct(private RiderGateway $riders, private RiderStatsGateway $stats)
     {
     }
 
@@ -42,11 +47,41 @@ class RiderController extends BaseController
 
     public function show(Request $request): Response
     {
+        return $this->ok($this->existingRider($request));
+    }
+
+    public function profile(Request $request): Response
+    {
+        $rider = $this->existingRider($request);
+        $id = $rider->getId();
+
+        return $this->ok([
+            'rider' => $rider,
+            'stats' => $this->stats->summary($id),
+            'results' => $this->stats->results($id),
+            'personal_bests' => $this->stats->personalBests($id, self::PERSONAL_BEST_ROWS),
+        ]);
+    }
+
+    public function laps(Request $request): Response
+    {
+        $rider = $this->existingRider($request);
+
+        $raceId = filter_var($request->query('race'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($raceId === false) {
+            throw new ValidationException(['race' => 'Choose a race.']);
+        }
+
+        return $this->ok($this->stats->lapReport($raceId, $rider->getId()));
+    }
+
+    private function existingRider(Request $request): Rider
+    {
         $rider = $this->riders->findById($this->idParam($request));
-        if ($rider === null) {
+        if (!$rider instanceof Rider) {
             throw new NotFoundException('Rider not found.');
         }
 
-        return $this->ok($rider);
+        return $rider;
     }
 }

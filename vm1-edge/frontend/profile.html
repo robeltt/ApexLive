@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Your ApexLive settings: see your account details and change your email or password.">
+    <title>Settings · ApexLive</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/validation.js" defer></script>
+    <script src="/js/profile.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/riders">Riders</a></li>
+                    <li><a href="/races">Races</a></li>
+                    <li><a href="/standings">Standings</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-intro" aria-labelledby="page-title">
+            <div class="container">
+                <h1 id="page-title">Settings</h1>
+                <p id="page-status" role="status">Loading your settings…</p>
+            </div>
+        </section>
+
+        <section class="section" id="profile" aria-label="Your account" hidden>
+            <div class="container">
+                <div id="details-view">
+                    <p class="form-message profile-message is-success" id="profile-message" role="status" hidden></p>
+                    <div class="profile-card">
+                        <dl class="profile-rows">
+                            <div class="profile-row">
+                                <dt>Username</dt>
+                                <dd id="account-username"></dd>
+                            </div>
+                            <div class="profile-row">
+                                <dt>Email</dt>
+                                <dd id="account-email"></dd>
+                                <dd><a href="#email">Change email</a></dd>
+                            </div>
+                            <div class="profile-row">
+                                <dt>Password</dt>
+                                <dd aria-label="Hidden">••••••••</dd>
+                                <dd><a href="#password">Change password</a></dd>
+                            </div>
+                            <div class="profile-row">
+                                <dt>Role</dt>
+                                <dd id="account-role"></dd>
+                            </div>
+                            <div class="profile-row">
+                                <dt>Member since</dt>
+                                <dd><time id="account-since"></time></dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+
+                <section class="settings-card" id="email-view" aria-labelledby="email-title" hidden>
+                    <h2 id="email-title" tabindex="-1">Change email</h2>
+                    <p>Enter your new email and confirm with your password.</p>
+                    <form id="email-form" class="form" novalidate>
+                        <p class="form-message" role="alert" hidden></p>
+                        <div class="field">
+                            <label for="email-new">New email</label>
+                            <input type="email" id="email-new" name="email" autocomplete="email" required maxlength="120" aria-describedby="email-new-message">
+                            <span class="field-error" id="email-new-message" data-error="email"></span>
+                        </div>
+                        <div class="field">
+                            <label for="email-current">Current password</label>
+                            <input type="password" id="email-current" name="current_password" autocomplete="current-password" required maxlength="72" aria-describedby="email-current-message">
+                            <span class="field-error" id="email-current-message" data-error="current_password"></span>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn">Save email</button>
+                            <a class="btn btn-outline" href="#">Cancel</a>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="settings-card" id="password-view" aria-labelledby="password-title" hidden>
+                    <h2 id="password-title" tabindex="-1">Change password</h2>
+                    <p>Choose a new password for your account.</p>
+                    <form id="password-form" class="form" novalidate>
+                        <p class="form-message" role="alert" hidden></p>
+                        <div class="field">
+                            <label for="password-current">Current password</label>
+                            <input type="password" id="password-current" name="current_password" autocomplete="current-password" required maxlength="72" aria-describedby="password-current-message">
+                            <span class="field-error" id="password-current-message" data-error="current_password"></span>
+                        </div>
+                        <div class="field">
+                            <label for="password-new">New password</label>
+                            <input type="password" id="password-new" name="new_password" autocomplete="new-password" required maxlength="72" aria-describedby="password-new-hint password-new-message">
+                            <span class="field-hint" id="password-new-hint">At least 8 characters, with a letter and a digit.</span>
+                            <span class="field-error" id="password-new-message" data-error="new_password"></span>
+                        </div>
+                        <div class="field">
+                            <label for="password-repeat">Repeat new password</label>
+                            <input type="password" id="password-repeat" name="new_password_confirm" autocomplete="new-password" required maxlength="72" aria-describedby="password-repeat-message">
+                            <span class="field-error" id="password-repeat-message" data-error="new_password_confirm"></span>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn">Save password</button>
+                            <a class="btn btn-outline" href="#">Cancel</a>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2027 ApexLive · Live motorcycle racing</p>
+        </div>
+    </footer>
+</body>
+</html>

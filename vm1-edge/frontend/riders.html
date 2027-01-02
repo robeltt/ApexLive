@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="All ApexLive riders: search by name, filter by team and follow your favourites.">
+    <title>Riders · ApexLive</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/riders.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/riders">Riders</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-intro" aria-labelledby="page-title">
+            <div class="container">
+                <h1 id="page-title">Riders</h1>
+                <p>Every rider on the grid. Tap the heart to follow a rider.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <p class="form-message" id="page-message" role="status" hidden></p>
+
+                <form class="toolbar" id="rider-filters" role="search" action="/riders" method="get">
+                    <div class="field">
+                        <label for="rider-search">Search</label>
+                        <input type="search" id="rider-search" name="q" maxlength="40" placeholder="Rider name" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label for="team-filter">Team</label>
+                        <select id="team-filter" name="team">
+                            <option value="">All teams</option>
+                        </select>
+                    </div>
+                    <label class="checkbox" id="favourites-filter" hidden><input type="checkbox" id="only-favourites"> Only my favourites</label>
+                </form>
+
+                <p class="result-count" id="rider-count" aria-live="polite">Loading riders…</p>
+                <div class="rider-grid" id="rider-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2027 ApexLive · Live motorcycle racing</p>
+        </div>
+    </footer>
+</body>
+</html>

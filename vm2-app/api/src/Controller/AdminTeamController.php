@@ -12,13 +12,17 @@ use App\Core\Validator;
 use App\Gateway\TeamGateway;
 use App\Model\Team;
 use App\Service\AuthService;
+use App\Service\StandingsService;
 use PDOException;
 use Throwable;
 
 class AdminTeamController extends AdminController
 {
-    public function __construct(AuthService $auth, private TeamGateway $teams)
-    {
+    public function __construct(
+        AuthService $auth,
+        private TeamGateway $teams,
+        private StandingsService $standings
+    ) {
         parent::__construct($auth);
     }
 
@@ -47,6 +51,8 @@ class AdminTeamController extends AdminController
         } catch (PDOException $e) {
             throw $this->translate($e);
         }
+
+        $this->standings->clear();
 
         return $this->ok($this->teams->findById($id));
     }

@@ -134,86 +134,10 @@
     font-size: 1.15rem;
 }
 
-.muted {
-    color: var(--text-muted);
-}
-
 .winner {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-}
-
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.15rem 0.6rem;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-}
-
-.badge-live {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-contrast);
-    animation: pulse 1.6s ease-in-out infinite;
-}
-
-.badge-success {
-    color: var(--success);
-    border-color: color-mix(in srgb, var(--success) 45%, transparent);
-}
-
-.badge-danger {
-    color: var(--danger);
-    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
-}
-
-.table-wrap {
-    position: relative;
-    overflow-x: auto;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-}
-
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.95rem;
-}
-
-.data-table caption {
-    padding: 0.9rem 1rem;
-    text-align: left;
-    font-weight: 700;
-}
-
-.data-table th,
-.data-table td {
-    padding: 0.65rem 1rem;
-    text-align: left;
-    border-top: 1px solid var(--border);
-    vertical-align: middle;
-}
-
-.data-table thead th {
-    font-size: 0.8rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    background: var(--bg-soft);
-}
-
-.data-table tbody tr:hover {
-    background: var(--surface-hover);
 }
 
 .data-table tr.is-inactive td {
@@ -238,32 +162,6 @@
     color: #ffffff;
 }
 
-.toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: end;
-    margin-bottom: 1rem;
-}
-
-.toolbar .field {
-    min-width: 180px;
-}
-
-.field select,
-.field input[type="search"],
-.field input[type="date"],
-.field input[type="datetime-local"],
-.field input[type="file"] {
-    width: 100%;
-    padding: 0.7rem 0.9rem;
-    border-radius: var(--radius-small);
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font: inherit;
-}
-
 .field input[type="color"] {
     width: 4rem;
     height: 2.6rem;
@@ -276,19 +174,6 @@
 .field input[type="range"] {
     width: 100%;
     accent-color: var(--accent);
-}
-
-.field select:focus,
-.field input[type="search"]:focus,
-.field input[type="date"]:focus,
-.field input[type="datetime-local"]:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
-}
-
-.field select[aria-invalid="true"] {
-    border-color: var(--danger);
 }
 
 .range-row {
@@ -432,60 +317,7 @@ fieldset.field legend {
     font-weight: 600;
 }
 
-.skip-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
-.data-table select {
-    padding: 0.35rem 0.5rem;
-    border-radius: var(--radius-small);
-    border: 1px solid var(--border);
-    background: var(--bg-soft);
-    color: var(--text);
-    font: inherit;
-    font-size: 0.9rem;
-}
-
-.data-table select:disabled {
-    opacity: 0.6;
-}
-
-.user-email {
-    display: block;
-    font-weight: 400;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-}
-
-.data-table abbr {
-    text-decoration: none;
-    cursor: help;
-}
-
-.data-table time {
-    white-space: nowrap;
-}
-
-.grid-tools {
-    display: grid;
-    gap: 0.6rem;
-}
-
-.grid-tools .row-actions {
-    justify-content: flex-start;
-}
-
-.grid-editor {
-    max-height: 45vh;
-    overflow-y: auto;
-}
-
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
     .admin-layout {
         grid-template-columns: minmax(0, 1fr);
     }

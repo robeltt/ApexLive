@@ -16,6 +16,7 @@ use App\Model\Rider;
 use App\Model\Team;
 use App\Service\AuthService;
 use App\Service\RiderPhotoService;
+use App\Service\StandingsService;
 use PDOException;
 use Throwable;
 
@@ -25,7 +26,8 @@ class AdminRiderController extends AdminController
         AuthService $auth,
         private RiderGateway $riders,
         private TeamGateway $teams,
-        private RiderPhotoService $photos
+        private RiderPhotoService $photos,
+        private StandingsService $standings
     ) {
         parent::__construct($auth);
     }
@@ -48,6 +50,8 @@ class AdminRiderController extends AdminController
             throw $this->translate($e);
         }
 
+        $this->standings->clear();
+
         return $this->ok($this->riders->findById($id), 201);
     }
 
@@ -62,6 +66,8 @@ class AdminRiderController extends AdminController
         } catch (PDOException $e) {
             throw $this->translate($e);
         }
+
+        $this->standings->clear();
 
         return $this->ok($this->riders->findById($id));
     }
@@ -105,6 +111,7 @@ class AdminRiderController extends AdminController
             throw $this->translate($e);
         }
         $this->photos->remove($rider->getPhotoPath());
+        $this->standings->clear();
 
         return Response::noContent();
     }
