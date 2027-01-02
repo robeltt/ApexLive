@@ -24,12 +24,15 @@ const Layout = {
         { href: '/standings', text: 'Standings', icon: 'standings' }
     ],
 
+    NOTICE: 'This is a university project. Races, lap times and results are simulated. ApexLive is not connected to MotoGP, the teams or the riders. Names belong to their owners.',
+
     ROLES: { user: 'Fan', steward: 'Steward', admin: 'Admin' },
 
     init() {
         this.path = window.location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
         this.buildMenu();
         this.buildAccount();
+        this.buildFooter();
         this.bindTheme();
         this.bindToggle();
         this.showRole(sessionStorage.getItem(this.ROLE_KEY));
@@ -69,6 +72,13 @@ const Layout = {
         $('.nav-links').empty().append(this.LINKS.map((link) => this.menuLink(link)));
         $('#theme-toggle').remove();
         $('.nav-auth').empty().append($('<li>').append($theme));
+    },
+
+    buildFooter() {
+        $('.site-footer .container').empty().append(
+            $('<p>').text('© 2027 ApexLive · Live motorcycle racing'),
+            $('<p>').addClass('footer-note').text(this.NOTICE + ' ').append($('<a>').attr('href', '/photo-credits').text('Photo credits'))
+        );
     },
 
     buildAccount() {

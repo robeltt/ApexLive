@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Photographers and licences of the rider photos on ApexLive.">
+    <title>Photo credits · ApexLive</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/theme.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/layout.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">Apex<span>Live</span></a>
+            <button type="button" class="btn btn-outline btn-small nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/riders">Riders</a></li>
+                    <li><a href="/races">Races</a></li>
+                    <li><a href="/standings">Standings</a></li>
+                </ul>
+                <ul class="nav-auth">
+                    <li data-guest><a href="/login">Log in</a></li>
+                    <li data-guest><a class="btn btn-small" href="/register">Register</a></li>
+                    <li data-user hidden><span class="nav-user"></span></li>
+                    <li data-user hidden><button type="button" class="link-button" id="logout">Log out</button></li>
+                </ul>
+                <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-intro" aria-labelledby="page-title">
+            <div class="container">
+                <h1 id="page-title">Photo credits</h1>
+                <p>Thank you to the photographers who share their work on Wikimedia Commons.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <p class="muted">The photos are resized and shown cropped. The photographers and riders do not endorse ApexLive.</p>
+                <div class="table-wrap">
+                    <table class="data-table zebra">
+                        <caption class="skip-text">Photo credits</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Rider</th>
+                                <th scope="col">Photographer</th>
+                                <th scope="col">Licence</th>
+                                <th scope="col">Source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Pedro Acosta</td>
+                                <td>TeamEG00</td>
+                                <td>Public domain</td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Pedro_Acosta_at_the_2025_Italian_motorcycle_Grand_Prix.jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Raúl Fernández</td>
+                                <td>Simon Patterson</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Raul_Fernandez_2021.jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Marco Bezzecchi</td>
+                                <td>Denkmit</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Marco_Bezzecchi_at_the_2025_Malaysian_motorcycle_Grand_Prix.jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Francesco Bagnaia</td>
+                                <td>Simon Patterson</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Francesco_&#x27;Pecco&#x27;_Bagnaia_at_the_2023_Japanese_motorcycle_Grand_Prix_(cropped).jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Jorge Martín</td>
+                                <td>Simon Patterson</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Jorge_Martin_at_the_2023_Japanese_motorcycle_Grand_Prix_(3x4_cropped).jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Ai Ogura</td>
+                                <td>Denkmit</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Ai_Ogura_at_the_2026_Spanish_Grand_Prix_(cropped).jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Fabio Quartararo</td>
+                                <td>Simon Patterson</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Fabio_Quartararo_at_the_2023_Japanese_motorcycle_Grand_Prix.jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Diogo Moreira</td>
+                                <td>TeamEG00</td>
+                                <td>Public domain</td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Diogo_Moreira_at_the_2025_Italian_motorcycle_Grand_Prix_(cropped).jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Álex Márquez</td>
+                                <td>TeamEG00</td>
+                                <td>Public domain</td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:%C3%81lex_M%C3%A1rquez_at_the_grid_before_the_start_of_2025_Dutch_TT_(cropped).jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Fabio Di Giannantonio</td>
+                                <td>Denkmit</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Fabio_Di_Giannantonio_at_the_2025_Malaysian_motorcycle_Grand_Prix_(cropped).jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Fermín Aldeguer</td>
+                                <td>Denkmit</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Fermin_Aldeguer_at_the_2026_Spanish_Grand_Prix.jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Nicolò Bulega</td>
+                                <td>Jearle</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Nicolo_Bulega_2024.jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Joan Mir</td>
+                                <td>Box Repsol</td>
+                                <td><a href="https://creativecommons.org/licenses/by/2.0/" rel="license">CC BY 2.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Joan_Mir_2023_(cropped).jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Daniel Holgado</td>
+                                <td>Box Repsol</td>
+                                <td><a href="https://creativecommons.org/licenses/by/2.0/" rel="license">CC BY 2.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Daniel_Holgado_2019.jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Toprak Razgatlioglu</td>
+                                <td>Jearle, cropped by Pattynotheme</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Toprak_Razgatlioglu_(Cropped).jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Izan Guevara</td>
+                                <td>Box Repsol</td>
+                                <td><a href="https://creativecommons.org/licenses/by/2.0/" rel="license">CC BY 2.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Podio_ETC_2._FIM_CEV_Repsol_2019_Arag%C3%B3n_(cropped).jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Johann Zarco</td>
+                                <td>Simon Patterson</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Johann_Zarco_at_the_2022_San_Marino_Grand_Prix_at_Misano.jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>David Alonso</td>
+                                <td>Futbolero44</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:David_Alonso_2025_(cropped).jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Enea Bastianini</td>
+                                <td>Denkmit</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Enea_Bastianini_at_the_2026_Spanish_Grand_Prix.jpg">Original photo</a></td>
+                            </tr>
+                            <tr>
+                                <td>Luca Marini</td>
+                                <td>Denkmit</td>
+                                <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></td>
+                                <td><a href="https://commons.wikimedia.org/wiki/File:Luca_Marini_at_the_2025_Malaysian_Grand_Prix.jpg">Original photo</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2027 ApexLive · Live motorcycle racing</p>
+        </div>
+    </footer>
+</body>
+</html>

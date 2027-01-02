@@ -870,8 +870,10 @@ h2 {
 
 .rider-photo img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 1;
     object-fit: cover;
+    object-position: top;
 }
 
 .rider-card-body {
@@ -1649,6 +1651,12 @@ h2 {
 
 .site-footer p {
     margin: 0;
+}
+
+.site-footer .footer-note {
+    max-width: 75ch;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

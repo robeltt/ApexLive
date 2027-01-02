@@ -53,7 +53,7 @@ $start = new DateTimeImmutable($race['scheduled_at']);
     <p class="hint">Press Ctrl + P (or Cmd + P on a Mac) to print or save this page as a PDF.</p>
     <header>
         <div>
-            <h1><?= $e($race['name']) ?> · Official results</h1>
+            <h1><?= $e($race['name']) ?> · Results</h1>
             <p><?= $e($race['track']) ?> · <?= $e($race['laps']) ?> laps · <time datetime="<?= $e($race['scheduled_at']) ?>"><?= $e($start->format('j F Y, H:i')) ?> UTC</time></p>
         </div>
         <div class="brand">Apex<span>Live</span></div>
@@ -103,7 +103,7 @@ $start = new DateTimeImmutable($race['scheduled_at']);
         <?php if ($fastest !== null): ?>
             <p>Fastest lap: <?= $e($lapTime($fastest)) ?> (shown in bold).</p>
         <?php endif; ?>
-        <p>Printed from ApexLive. All teams and riders are fictional.</p>
+        <p>Printed from ApexLive, a university project. These results are simulated. ApexLive is not connected to MotoGP, the teams or the riders.</p>
     </footer>
 </body>
 </html>

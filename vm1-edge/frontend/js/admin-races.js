@@ -1,4 +1,6 @@
 const RaceAdmin = {
+    TRACKS: ['Mugello', 'Misano', 'Imola', 'Vallelunga', 'Cremona'],
+
     STATUS_LABELS: { scheduled: 'Scheduled', live: 'Live', finished: 'Finished', cancelled: 'Cancelled' },
     races: [],
     riders: [],
@@ -77,7 +79,7 @@ const RaceAdmin = {
     },
 
     fillTrackList() {
-        const tracks = [...new Set(this.races.map((race) => race.track))].sort();
+        const tracks = [...new Set([...this.TRACKS, ...this.races.map((race) => race.track)])].sort();
         $('#track-names').empty().append(tracks.map((track) => $('<option>').val(track)));
     },
 
